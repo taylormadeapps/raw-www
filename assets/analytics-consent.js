@@ -6,9 +6,12 @@
 
     const preferenceCookie = "taype_analytics";
     const cookieLifetime = 180 * 24 * 60 * 60;
-    const measurementId = "G-R8KS5HWHXP";
+    const measurementId = "G-1PYNKJNQ98";
+    // A cached download form may still target the old shared stream.
+    const formerMeasurementId = "G-R8KS5HWHXP";
+    window[`ga-disable-${formerMeasurementId}`] = true;
     const disableAnalytics = `ga-disable-${measurementId}`;
-    const analyticsCookies = ["_ga", `_ga_${measurementId.slice(2)}`];
+    const analyticsCookies = ["_ga", `_ga_${measurementId.slice(2)}`, `_ga_${formerMeasurementId.slice(2)}`];
     const consentDefaults = {
         analytics_storage: "denied",
         ad_storage: "denied",
@@ -38,6 +41,7 @@
     }
 
     async function startAnalytics() {
+        if (location.origin !== "https://www.ruminantaudioworks.com") return;
         window[disableAnalytics] = false;
         if (tagStarted) {
             gtag("consent", "update", { analytics_storage: "granted" });
@@ -59,6 +63,7 @@
 
         tagStarted = true;
         window.dataLayer = window.dataLayer || [];
+        window.gtag = gtag;
         gtag("consent", "default", consentDefaults);
         gtag("set", {
             allow_google_signals: false,
@@ -72,12 +77,13 @@
         });
         gtag("consent", "update", { analytics_storage: "granted" });
         gtag("js", new Date());
+        gtag("config", measurementId);
 
         const tag = document.createElement("script");
         tag.async = true;
-        tag.src = "https://www.googletagmanager.com/gtm.js?id=GTM-WTX8FCKT";
-        tag.referrerPolicy = "origin";
-        tag.addEventListener("error", () => console.warn("The Google Analytics container could not be loaded."));
+        tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+        tag.referrerPolicy = "no-referrer";
+        tag.addEventListener("error", () => console.warn("The Google Analytics tag could not be loaded."));
         document.head.append(tag);
         if (campaign) gtag("event", "download_email_return", {
             send_to: measurementId, product: campaign.campaign_name, platform_page: "desktop",
