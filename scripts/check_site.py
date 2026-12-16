@@ -9,6 +9,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.ruminantaudioworks.com/"
+# The apex owns the Cloudflare invite rule. GitHub Pages serves the old www URL.
+DISCORD = "https://ruminantaudioworks.com/discord"
+DISCORD_PAGE = ROOT / "discord/index.html"
 CSS_URL = re.compile(r"""url\(\s*['"]?([^'")]+)""")
 refs = []
 anchors = {}
@@ -18,8 +21,13 @@ class Resources(HTMLParser):
     def __init__(self, source):
         super().__init__()
         self.source = source
+        self.refresh = []
 
     def handle_starttag(self, tag, attrs):
+        if tag == "meta":
+            meta = dict(attrs)
+            if meta.get("http-equiv", "").lower() == "refresh":
+                self.refresh.append(meta.get("content"))
         for key, value in attrs:
             if not value:
                 continue
@@ -34,23 +42,24 @@ class Resources(HTMLParser):
 def main():
     for renderer in ("company_products", "community", "harmonculus", "vintage_vocoder"):
         subprocess.run([sys.executable, "-B", ROOT / f"scripts/render_{renderer}.py", "--check"], check=True)
+    errors = []
     for source in ROOT.rglob("*"):
         if source.suffix not in (".css", ".html") or "templates" in source.parts or ".template." in source.name:
             continue
         body = source.read_text(encoding="utf-8")
         if source.suffix == ".html":
             anchors[source] = set()
-            Resources(source).feed(body)
+            page = Resources(source)
+            page.feed(body)
+            if source == DISCORD_PAGE and page.refresh != [f"0; url={DISCORD}"]:
+                errors.append((source.relative_to(ROOT), "Discord redirect must use the apex URL"))
         refs.extend((source, url) for url in CSS_URL.findall(body))
-    errors = []
-    edge = 0
+    for page in ("index.html", "harmonculus/index.html", "vintage-vocoder/index.html", "discord/index.html"):
+        if (ROOT / page, DISCORD) not in refs:
+            errors.append((page, f"missing Discord link to {DISCORD}"))
     for source, url in refs:
         dest = urlsplit(urljoin(SITE + source.relative_to(ROOT).as_posix(), url))
         if dest.hostname != urlsplit(SITE).hostname:
-            continue
-        # Cloudflare handles this path before requests reach the static site.
-        if dest.path == "/discord":
-            edge += 1
             continue
         target = (ROOT / unquote(dest.path).lstrip("/")).resolve()
         if target.is_dir():
@@ -60,8 +69,8 @@ def main():
         elif target in anchors and dest.fragment and unquote(dest.fragment) not in anchors[target]:
             errors.append((source.relative_to(ROOT), url))
     for source, url in errors:
-        print(f"Unresolved link in {source} -> {url}", file=sys.stderr)
-    print(f"{len(anchors)} pages, {len(refs)} references, {edge} Cloudflare routes, {len(errors)} unresolved local links")
+        print(f"Link check failed in {source} -> {url}", file=sys.stderr)
+    print(f"{len(anchors)} pages, {len(refs)} references, {len(errors)} link errors")
     return bool(errors)
 
 
