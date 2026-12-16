@@ -5,8 +5,8 @@
 <link rel="stylesheet" href="/assets/analytics-consent.css">
 <script defer src="/assets/analytics-consent.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cookie Policy - TayPE by Ruminant Audio Works</title>
-<meta name="description" content="Cookie policy for the TayPE website.">
+<title>Cookie Policy - Ruminant Audio Works</title>
+<meta name="description" content="Cookie policy for the Ruminant Audio Works website.">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/assets/img/logo-square.png">
 <link rel="canonical" href="https://www.ruminantaudioworks.com/site-data/">
@@ -262,7 +262,7 @@ footer {
 <main class="policy-content">
 
 <h1>Cookie Policy</h1>
-<p class="last-updated">Last updated: 2 December 2026</p>
+<p class="last-updated">Last updated: 16 December 2026</p>
 
 <p>
     <!-- vv:video.policy.cookies -->Analytics cookies, affiliate tracking and optional YouTube players each follow the choices described below.<!-- /vv -->
@@ -303,25 +303,9 @@ footer {
 </p>
 
 <h2 id="affiliate-tracking">Affiliate tracking</h2>
-<p>
-    <!-- vv:video.policy.affiliate -->If you arrive through an affiliate link, we offer you a choice about referral tracking. Lemon Squeezy’s affiliate script is not loaded unless you choose Allow referral tracking or this browser already has the affiliate cookie from an earlier choice.<!-- /vv -->
-</p>
-<p>
-    Affiliate links contain a short referral code. If you allow tracking,
-    the page loads Lemon Squeezy's affiliate script. The script sends Lemon
-    Squeezy the referral code, the page URL, the referring page, and a
-    device-derived browser identifier. Lemon Squeezy returns a click
-    identifier and stores it in a cookie named <strong>ls_aff_ref</strong>.
-</p>
-<p>
-    The cookie lasts for 90 days. Its only purpose on this site is to connect
-    a later TayPE purchase with the person who referred you. That person
-    receives 20% commission; your price does not change.
-</p>
-<p>
-    If you choose <strong>Continue without tracking</strong>, the referral
-    code is removed from the address, the Lemon Squeezy script is not loaded,
-    and no affiliate cookie is created.
+<p><!-- vv:video.policy.affiliate -->Harmonculus affiliate links use the referral choice described below.<!-- /vv --></p>
+<p>For TayPE referrals and controls, see the
+    <a href="https://taype.ruminantaudioworks.com/site-data/#affiliate-tracking">TayPE cookie policy</a>.
 </p>
 
 <h2 id="harmonculus-affiliate-tracking">Harmonculus affiliate tracking</h2>
@@ -362,12 +346,11 @@ footer {
 <h2>Change your affiliate choice</h2>
 <div class="cookie-control">
     <p>
-        You can remove the TayPE and Harmonculus affiliate cookies from this
-        browser here. This stops this site from using an existing referral on
-        future visits. To request erasure of a referral record already held by
-        Lemon Squeezy or Moonbase on our behalf, email us at the address below.
+        Remove the Harmonculus referral cookie to clear the stored code from
+        this browser across ruminantaudioworks.com. To request erasure of a
+        referral record Moonbase already holds, contact us below.
     </p>
-    <button id="remove-affiliate-cookie" type="button">Remove affiliate tracking cookies</button>
+    <button id="remove-affiliate-cookie" type="button">Remove Harmonculus referral cookie</button>
     <p id="remove-affiliate-cookie-status" class="cookie-control-status" role="status" aria-live="polite"></p>
 </div>
 
@@ -412,24 +395,20 @@ const removeAffiliateCookie = document.getElementById("remove-affiliate-cookie")
 const removeAffiliateCookieStatus = document.getElementById("remove-affiliate-cookie-status");
 
 removeAffiliateCookie.addEventListener("click", () => {
-    const hostname = window.location.hostname;
-    const registrableDomain = hostname.split(".").slice(-2).join(".");
-    const domains = new Set([
-        hostname,
-        `.${hostname}`,
-        registrableDomain,
-        `.${registrableDomain}`,
-    ]);
+    const cookie = "raw_hm_ref";
+    const siteDomain = "ruminantaudioworks.com";
+    const host = window.location.hostname;
+    const secure = window.location.protocol === "https:" ? "; Secure" : "";
+    const expiry = `${cookie}=; Max-Age=0; Path=/; SameSite=Lax${secure}`;
+    document.cookie = expiry;
+    if (host === siteDomain || host.endsWith(`.${siteDomain}`)) {
+        document.cookie = `${expiry}; Domain=${siteDomain}`;
+    }
 
-    ["ls_aff_ref", "raw_hm_ref"].forEach((cookieName) => {
-        document.cookie = `${cookieName}=; Max-Age=0; path=/`;
-        domains.forEach((domain) => {
-            document.cookie = `${cookieName}=; Max-Age=0; path=/; domain=${domain}`;
-        });
-    });
-
-    removeAffiliateCookieStatus.textContent =
-        "The affiliate tracking cookies have been removed from this browser.";
+    const remains = document.cookie.split(/;\s*/).some((item) => item.startsWith(`${cookie}=`));
+    removeAffiliateCookieStatus.textContent = remains
+        ? "The referral cookie is still present. You can clear it in your browser’s site data settings."
+        : "There is no Harmonculus referral cookie in this browser.";
 });
 </script>
 

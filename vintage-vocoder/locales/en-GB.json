@@ -89,7 +89,7 @@
   "video.policy.body": "Tape Sessions, Made in Taype and the Vintage Vocoder introduction use YouTube’s privacy-enhanced player. We load each player and connect to YouTube only when you choose to load it. Google then receives connection and playback information and may use cookies or browser storage. Reloading the page restores the unloaded preview. Watch on YouTube opens YouTube directly, where Google’s privacy policy applies.",
   "video.policy.ordinary": "Analytics, affiliate tracking and optional YouTube players each load according to the choices described in this policy.",
   "video.policy.cookies": "Analytics cookies, affiliate tracking and optional YouTube players each follow the choices described below.",
-  "video.policy.affiliate": "If you arrive through an affiliate link, we offer you a choice about referral tracking. Lemon Squeezy’s affiliate script is not loaded unless you choose Allow referral tracking or this browser already has the affiliate cookie from an earlier choice.",
+  "video.policy.affiliate": "Harmonculus affiliate links use the referral choice described below.",
   "download.macos.title": "macOS · AAX + AU + VST2 + VST3",
   "download.windows.title": "Windows · AAX + VST2 + VST3",
   "download.windows.platform": "Windows x86-64 · Pro Tools or a compatible 64-bit VST2/VST3 host",
