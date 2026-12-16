@@ -1,0 +1,46 @@
+/* Shared by RAW and TayPE. Match the type on the TayPE landing page. */
+:root {
+    --body-font: "Avenir Next", system-ui, sans-serif;
+    --wordmark-font: "Helvetica Neue", Arial, sans-serif;
+    --heading-tracking: -0.045em;
+    --heading-leading: 1.02;
+    --section-title: clamp(1.4rem, 3.2vw, 2.2rem);
+}
+
+body {
+    font: 400 1rem/1.55 var(--body-font);
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font-family: inherit; }
+
+h1, h2, h3 {
+    font-weight: 750;
+    letter-spacing: var(--heading-tracking);
+    line-height: var(--heading-leading);
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+}
+
+h2 { font-size: var(--section-title); }
+h3 { letter-spacing: -0.025em; line-height: 1.2; }
+p { text-wrap: pretty; }
+
+.nav-brand span {
+    color: var(--brass);
+    font: 800 1.25rem/1.1 var(--wordmark-font);
+    letter-spacing: -0.035em;
+}
+
+/* The two logo files have different transparent margins. Align the artwork
+   to the title, keeping any picture wrapper out of the text baseline. */
+.brand-link picture, .nav-brand picture { display: flex; }
+.brand-link img, .site-header .brand img { transform: translateY(-6%); }
+.nav-brand img { transform: translateY(4%); }
+.brand-link span, .site-header .brand span, .nav-brand span {
+    text-box: trim-both cap alphabetic;
+}

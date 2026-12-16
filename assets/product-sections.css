@@ -9,8 +9,8 @@
 .raw-product-footer .footer-mark img { width: 96px; height: auto; margin-bottom: 1rem; }
 .raw-product-footer .footer-wordmark {
     color: var(--text-muted);
-    font-family: var(--heading-font);
-    font-size: 0.62rem;
+    font-weight: 700;
+    font-size: 0.875rem;
     letter-spacing: 0.16em;
     line-height: 2;
     text-transform: uppercase;
@@ -24,5 +24,5 @@
     .taype-link { align-items: flex-start; flex-direction: column; }
     .taype-link .btn-secondary { max-width: 100%; gap: 0.75rem; padding-inline: 0.75rem; }
     .raw-product-footer { padding-inline: 1.25rem; }
-    .raw-product-footer .footer-wordmark { font-size: 0.56rem; }
+    .raw-product-footer .footer-wordmark { font-size: 0.8rem; }
 }

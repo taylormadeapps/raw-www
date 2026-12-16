@@ -1,10 +1,6 @@
 /* Shared two-card community section for the company and product pages. */
 .raw-community > h2 {
     color: var(--brass);
-    font-family: var(--heading-font);
-    font-size: clamp(1.1rem, 2.5vw, 1.8rem);
-    font-weight: 400;
-    line-height: 1.8;
     text-align: center;
     overflow-wrap: anywhere;
 }

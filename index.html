@@ -44,9 +44,7 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/community.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/typography.css">
 <style>
 :root {
     --bg: #0e0d0b;
@@ -62,7 +60,6 @@
     --paper: #eee7d8;
     --paper-ink: #18130e;
     --paper-muted: #5b5145;
-    --heading-font: "Press Start 2P", monospace;
 }
 
 * {
@@ -79,10 +76,6 @@ html {
 
 body {
     overflow-x: hidden;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -141,14 +134,14 @@ a:focus-visible {
 .eyebrow,
 .micro-heading,
 .footer-wordmark {
-    font-family: var(--heading-font);
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
 .brand-link span,
 .nav-links a {
-    font-size: 0.62rem;
+    font-size: 0.875rem;
 }
 
 .brand-link span,
@@ -228,7 +221,7 @@ a:focus-visible {
 
 .eyebrow,
 .micro-heading {
-    font-size: 0.62rem;
+    font-size: 0.875rem;
     line-height: 1.7;
     letter-spacing: 0.12em;
 }
@@ -240,11 +233,8 @@ a:focus-visible {
 
 h1 {
     max-width: 650px;
-    font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(3.2rem, 8vw, 7.6rem);
-    font-weight: 400;
-    line-height: 0.92;
-    letter-spacing: 0;
+    line-height: 0.98;
 }
 
 h1 span {
@@ -372,9 +362,7 @@ h1,
 
 .products > h2 {
     margin-bottom: 1.5rem;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(2rem, 4vw, 3.4rem);
-    font-weight: 400;
+    font-size: var(--section-title);
     line-height: 1.08;
 }
 
@@ -435,7 +423,6 @@ h1,
 .product-arrow {
     flex: none;
     color: var(--brass);
-    font-family: system-ui, sans-serif;
     font-size: 1.45rem;
     line-height: 1;
 }
@@ -472,9 +459,9 @@ h1,
 .product-feature .product-title {
     justify-content: flex-start;
     gap: 0.42em;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--wordmark-font);
     font-size: clamp(2rem, 3.8vw, 3.5rem);
-    font-weight: 400;
+    font-weight: 800;
     line-height: 1.06;
 }
 
@@ -518,8 +505,10 @@ h1,
 
 .lead {
     color: var(--text);
-    font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(1.9rem, 3vw, 3.1rem);
+    font-weight: 750;
+    letter-spacing: var(--heading-tracking);
+    text-wrap: balance;
     line-height: 1.12;
 }
 
@@ -645,9 +634,7 @@ h1,
     max-width: 780px;
     margin: 0 auto 1rem;
     color: var(--text);
-    font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(2.1rem, 4vw, 4rem);
-    font-weight: 400;
     line-height: 1.05;
 }
 
@@ -676,7 +663,7 @@ footer {
 
 .footer-wordmark {
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: 0.875rem;
     letter-spacing: 0.16em;
     overflow-wrap: break-word;
 }
@@ -724,7 +711,7 @@ footer {
     }
 
     .nav-links a {
-        font-size: 0.56rem;
+        font-size: 0.8rem;
     }
 
     .hero {
@@ -798,7 +785,7 @@ footer {
 
     .eyebrow {
         max-width: 31ch;
-        font-size: 0.54rem;
+        font-size: 0.75rem;
         line-height: 1.9;
     }
 

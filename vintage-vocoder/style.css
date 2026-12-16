@@ -14,12 +14,10 @@
     --paper: #eee7d8;
     --paper-ink: #18130e;
     --paper-muted: #5b5145;
-    --heading-font: "Press Start 2P", monospace;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); color: var(--text); scroll-behavior: smooth; scroll-padding-top: 6rem; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--brass); text-decoration: none; transition: color 0.2s, background 0.2s; }
 a:hover { color: var(--brass-hover); }
@@ -32,8 +30,8 @@ main:focus { outline: none; }
 .brand-link, .nav-links, .section-links { display: flex; align-items: center; }
 .brand-link { gap: 0.75rem; }
 .brand-link img { width: 44px; height: 44px; object-fit: contain; }
-.brand-link span, .nav-links a, .eyebrow, .micro-heading { font-family: var(--heading-font); letter-spacing: 0.08em; text-transform: uppercase; }
-.brand-link span, .nav-links a { font-size: 0.62rem; }
+.brand-link span, .nav-links a, .eyebrow, .micro-heading { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.brand-link span, .nav-links a { font-size: 0.875rem; }
 .nav-links, .section-links { gap: 1.4rem; }
 .nav-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-muted); }
 .nav-links a:hover { color: var(--brass); }
@@ -41,11 +39,10 @@ main:focus { outline: none; }
 .nav-links .nav-cta:hover { background: var(--brass-hover); color: var(--bg); }
 
 .page-section { width: min(1180px, calc(100% - 4rem)); margin-inline: auto; padding-block: 5rem; }
-.eyebrow, .micro-heading { color: var(--brass); font-size: 0.65rem; line-height: 1.9; }
+.eyebrow, .micro-heading { color: var(--brass); font-size: 0.8rem; line-height: 1.9; }
 .micro-heading { margin-bottom: 1.25rem; }
-h1 { font-family: var(--heading-font); font-size: clamp(2.15rem, 5.2vw, 4.25rem); line-height: 1.4; letter-spacing: -0.055em; font-weight: 400; }
+h1 { font-size: clamp(3rem, 6.5vw, 5.25rem); }
 h1 span { display: block; }
-h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 3.4vw, 3.1rem); font-weight: 400; line-height: 1.15; }
 h3 { font-size: 1.12rem; line-height: 1.5; }
 h1, h2, h3 { overflow-wrap: anywhere; }
 .body-copy { color: var(--text-muted); font-size: 1.03rem; line-height: 1.8; }
@@ -56,7 +53,7 @@ h1, h2, h3 { overflow-wrap: anywhere; }
 
 .hero { padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: 0; }
 .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; margin-top: 1.8rem; }
-.hero-tagline { margin-top: 1.2rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.65rem, 2.4vw, 2.25rem); font-style: italic; color: var(--brass); }
+.hero-tagline { margin-top: 1.2rem; font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 650; letter-spacing: -0.025em; line-height: 1.2; color: var(--brass); }
 .hero-copy { max-width: 32rem; color: var(--text-muted); font-size: 1.15rem; line-height: 1.8; margin-bottom: 1.5rem; }
 .free-note { margin-top: 0.65rem; color: var(--text-dim); font-size: 0.85rem; }
 .platform-note { color: var(--text-muted); font-size: 0.88rem; }
@@ -77,13 +74,13 @@ figcaption { margin-top: 1rem; font-size: 0.8rem; color: var(--text-dim); }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; padding: 3.5rem 0; text-align: center; }
 .facts > div { display: flex; flex-direction: column-reverse; }
 .facts dt { margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-dim); }
-.facts dd { font-family: var(--heading-font); font-size: clamp(1rem, 2vw, 1.45rem); color: var(--brass); line-height: 1.7; }
+.facts dd { font-weight: 700; font-size: clamp(1rem, 2vw, 1.45rem); color: var(--brass); line-height: 1.7; }
 
 .feature-band { background: var(--surface-soft); border-block: 1px solid var(--border); }
 .section-intro { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 6vw, 5rem); align-items: end; margin-bottom: 3rem; }
 .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 4rem; }
 .feature-grid article { display: grid; grid-template-columns: 2rem 1fr; column-gap: 1rem; align-content: start; }
-.feature-index { color: var(--brass); font-family: var(--heading-font); font-size: 0.7rem; padding-top: 0.35rem; }
+.feature-index { color: var(--brass); font-weight: 700; font-size: 0.875rem; padding-top: 0.35rem; }
 .feature-grid p { grid-column: 2; color: var(--text-muted); font-size: 0.97rem; margin-top: 0.65rem; line-height: 1.8; }
 
 .paper-band { background: var(--paper); color: var(--paper-ink); }
@@ -97,13 +94,13 @@ blockquote { margin-top: 2rem; color: var(--paper-ink); font-family: Georgia, "T
 
 .setup-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; list-style: none; counter-reset: setup; }
 .setup-steps li { counter-increment: setup; }
-.setup-steps li::before { content: "0" counter(setup); display: block; margin-bottom: 1rem; font-family: var(--heading-font); font-size: 0.8rem; color: var(--brass); }
+.setup-steps li::before { content: "0" counter(setup); display: block; margin-bottom: 1rem; font-weight: 700; font-size: 0.8rem; color: var(--brass); }
 .setup-steps p { margin-top: 0.8rem; font-size: 0.97rem; color: var(--text-muted); line-height: 1.8; }
 .modes-heading { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--border); }
 .modes-heading p { margin-top: 0.5rem; color: var(--text-muted); }
 .mode-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; margin-top: 1rem; }
 .mode-list > div { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
-.mode-list dt { font-family: var(--heading-font); font-size: 0.65rem; color: var(--brass); padding-top: 0.25rem; }
+.mode-list dt { font-weight: 700; font-size: 0.8rem; color: var(--brass); padding-top: 0.25rem; }
 .mode-list dd { color: var(--text-muted); font-size: 0.94rem; }
 .help-note { margin-top: 1.8rem; color: var(--text-dim); font-size: 0.9rem; }
 
@@ -145,7 +142,7 @@ code { display: block; max-width: 100%; padding: 0.75rem; overflow-wrap: anywher
     /* Visually hidden, so the link keeps its name while the logo stays decorative. */
     .brand-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .hero-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
-    h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+    h1 { font-size: clamp(2.75rem, 6.5vw, 4rem); }
     .hero-copy { font-size: 1.02rem; }
     .section-intro, .story-grid { gap: 2.5rem; }
     .feature-grid { gap: 2rem; }
@@ -158,7 +155,7 @@ code { display: block; max-width: 100%; padding: 0.75rem; overflow-wrap: anywher
     .brand-link { grid-column: 1 / 3; grid-row: 1; }
     .brand-link img { width: 36px; height: 44px; }
     .nav-links { display: contents; }
-    .nav-links a { justify-content: center; min-width: 0; font-family: inherit; font-size: 0.69rem; font-weight: 650; letter-spacing: 0.03em; min-height: 32px; }
+    .nav-links a { justify-content: center; min-width: 0; font-family: inherit; font-size: 0.78rem; font-weight: 650; letter-spacing: 0.03em; min-height: 32px; }
     .section-links { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1rem; }
     .section-links a { flex: 1 0 auto; }
     .nav-links .nav-cta { grid-column: 3 / -1; grid-row: 1; justify-self: end; padding: 0.5rem 0.7rem; }
@@ -166,8 +163,8 @@ code { display: block; max-width: 100%; padding: 0.75rem; overflow-wrap: anywher
     .hero { padding-top: 2.5rem; padding-bottom: 0; }
     .hero-grid, .section-intro, .story-grid, .feature-grid, .setup-steps, .mode-list { grid-template-columns: minmax(0, 1fr); }
     .hero-grid { gap: 1.8rem; margin-top: 1.5rem; }
-    h1 { font-size: min(clamp(1.9rem, 8.2vw, 3.4rem), 11vw); }
-    .eyebrow { font-size: 0.57rem; }
+    h1 { font-size: clamp(2.75rem, 13vw, 4rem); }
+    .eyebrow { font-size: 0.75rem; }
     .hero-tagline { margin-top: 0.8rem; }
     .hero-detail .btn { width: 100%; }
     .hero-copy { max-width: none; }
