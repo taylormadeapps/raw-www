@@ -1,0 +1,24 @@
+{
+  "version": "1.6.0",
+  "tag": "vintage-vocoder-v1.6.0",
+  "filename": "Vintage-Vocoder-1.6.0-universal-20261103T130901Z.pkg",
+  "size": "35.0 MB",
+  "sha256": "ec7895497da761f1196ef2b4aeac66aad50ef24941bc14bbda7a8600709e83e4",
+  "windows": {
+    "filename": "Vintage-Vocoder-1.6.0-windows-x86_64-20261121T094525Z.exe",
+    "size": "10.2 MB",
+    "sha256": "2258a07030a0d6f6fc0b8f2fbf5cd081f07728a11dd1561aeb45cb127097a2f4"
+  },
+  "linux": {
+    "arm64": {
+      "filename": "Vintage-Vocoder-1.6.0-linux-arm64.tar.gz",
+      "size": "5.4 MB",
+      "sha256": "c8f23e90d61d2fa55136e0fd031d6d8afc24d40bf3ec973ec9bee1d6b4bdc33d"
+    },
+    "x86_64": {
+      "filename": "Vintage-Vocoder-1.6.0-linux-x86_64.tar.gz",
+      "size": "5.4 MB",
+      "sha256": "bd6027a33e9e1bd05ce19326e4de25d8c18ec05fb10196d7b9b5e537fb05f264"
+    }
+  }
+}

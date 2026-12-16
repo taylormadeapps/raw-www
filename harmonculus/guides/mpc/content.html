@@ -1,0 +1,231 @@
+<nav class="guide-toc" aria-label="On this page">
+  <p>On this page</p>
+  <ul>
+    <li><a href="#install">Install and open Harmonculus</a></li>
+    <li><a href="#factory-partials">Install the factory partials</a></li>
+    <li><a href="#activation">Activate Harmonculus</a></li>
+    <li><a href="#interface">Find your way around</a></li>
+    <li><a href="#source">Load and save sounds</a></li>
+    <li><a href="#playback">Set playback and loops</a></li>
+    <li><a href="#sound-design">Shape and play a sound</a></li>
+    <li><a href="#effects">Effects and output</a></li>
+    <li><a href="#kit-mode">Build and play kits</a></li>
+    <li><a href="#q-links">Use Q-Links</a></li>
+    <li><a href="#system">System settings and troubleshooting</a></li>
+  </ul>
+</nav>
+
+<article class="guide-content">
+<section id="install">
+  <h2>Install and open Harmonculus</h2>
+  <p>Harmonculus runs on a <strong>Plugin</strong> track on Gen 1 and Gen 2 standalone MPCs. MPC OS <strong>3.10.1 or later</strong> supports direct installation. On <strong>3.9.1</strong>, use the legacy RAW Loader on Gen 1.</p>
+  <h3 id="install-from-zip">Install from ZIP on MPC OS 3.10.1 or later</h3>
+  <ol>
+    <li><a href="https://mpc.ruminantaudioworks.com/harmonculus/#download">Download the Harmonculus ZIP</a>. Choose <strong>ARMv7</strong> for Gen 1, including MPC One+, or <strong>AArch64</strong> for Gen 2.</li>
+    <li>Unzip it. Copy the entire Harmonculus folder, including <code>plugin.json</code>, into <code>VST2 Plugins</code> at the root of an SD card or USB stick. Create <code>VST2 Plugins</code> if needed.</li>
+    <li>Insert the drive. In <strong>Menu → Preferences → Enhancements</strong>, turn on <strong>Enable Enhancements</strong> and <strong>External Plugin Support</strong>. Save your project and restart MPC.</li>
+    <li>On a Plugin track, choose <strong>Harmonculus</strong> under <strong>External Plugins</strong>. Leave the drive connected while you play.</li>
+  </ol>
+  <h3 id="install-with-raw-loader">Install with RAW Loader</h3>
+  <p>Set up RAW MPC Plugin Loader for <a href="https://mpc.ruminantaudioworks.com/docs/legacy.html">MPC OS 3.9.1 on Gen 1</a> or <a href="https://mpc.ruminantaudioworks.com/docs/stock.html">MPC OS 3.10.1 or later</a>. Open RAW on a Plugin track.</p>
+  <ul>
+    <li><strong>From a ZIP.</strong> Put the ZIP in <code>RAW-MPC-Plugins</code> at the root of a USB stick or SD card. Open <strong>USB Files</strong> and select the package.</li>
+    <li><strong>Online.</strong> Connect the MPC to the internet. Open <strong>RAW Catalogue</strong> and select <strong>Harmonculus</strong>.</li>
+  </ul>
+  <p>On MPC OS 3.10.1 or later, use <strong>Install to</strong> to choose a drive for a fresh install. Tap <strong>Install</strong>, save your project, then return to RAW and tap <strong>Continue</strong> followed by <strong>Restart Now</strong>. After restarting, open Harmonculus on a Plugin track.</p>
+</section>
+
+<section id="factory-partials">
+  <h2>Install the factory partials</h2>
+  <p>The Harmonculus Factory Partials pack is a separate download. It holds 730 partial designs, one for every instrument and percussion factory preset, for <strong>Starter Partials</strong>. Harmonculus installs with an empty <code>Partials</code> folder for it.</p>
+  <ol>
+    <li><a href="https://github.com/taylormadeapps/harmonculus-factory-partials/releases/download/v2/Harmonculus-Factory-Partials-v2.zip">Download the Harmonculus Factory Partials pack</a> (125 MB) and extract the ZIP on your computer.</li>
+    <li>Connect the drive Harmonculus is installed on. Connect an SD card or USB drive to your computer, or connect the MPC in Computer Mode for its internal drive.</li>
+    <li>Copy everything inside the pack’s <strong>Factory Partials</strong> folder into <code>VST2 Plugins/Ruminant Audio Works - VST - Harmonculus/Content/Partials</code> on that drive.</li>
+    <li>Eject the drive or leave Computer Mode, then open <strong>Starter Partials</strong>.</li>
+  </ol>
+  <p>Installing a Harmonculus update replaces the plug-in folder, so copy the pack in again after each update. To turn any factory preset into a partial design without the pack, load the preset, open <strong>Starter Partials</strong> and tap <strong>Save Partials</strong>.</p>
+</section>
+
+<section id="activation">
+  <h2>Activate Harmonculus</h2>
+  <p>Open <strong>System</strong> in the Harmonculus header. A new instance opens it automatically if activation is needed. Use an existing licence with an available activation or start a free <strong>14-day trial</strong>.</p>
+  <h3 id="activation-by-qr">Activate by QR code</h3>
+  <ol>
+    <li>Connect the MPC to the internet and tap <strong>Activate by QR code</strong> in System.</li>
+    <li>Scan the code with your phone and follow the Moonbase prompts.</li>
+    <li>When System confirms activation, tap <strong>Done</strong>. Use <strong>Cancel QR</strong> to cancel a pending request.</li>
+  </ol>
+  <h3 id="activation-offline">Activate an offline MPC</h3>
+  <ol>
+    <li>Connect one USB stick or SD card. In <strong>System</strong>, tap <strong>Export Device File</strong> to save <code>Harmonculus.dt</code> to the drive.</li>
+    <li>On a device with internet access, upload that file to the <a href="https://ruminantaudioworks.moonbase.sh/activate">Ruminant Audio Works activation page</a>. Save the returned file as <code>Harmonculus.mb</code> at the top level of the drive.</li>
+    <li>Put the drive back in the MPC and tap <strong>Import Licence File</strong> in System.</li>
+  </ol>
+  <p>You can play offline after activation.</p>
+</section>
+
+<section id="interface">
+  <h2>Find your way around</h2>
+  <p>Tap a function key along the bottom to open a page. Use the arrow at the end of the strip to reach keys off-screen. If the active key’s label ends in <strong>&gt;</strong>, tap the key again to advance. Drag a knob to adjust it or double-tap for the MPC’s value editor.</p>
+  <ul>
+    <li><strong>Source</strong> cycles through Source and Playback.</li>
+    <li><strong>Voicing</strong> cycles through Voicing, Arp and Mod.</li>
+    <li><strong>FX</strong> cycles through FX, Delay and Reverb.</li>
+  </ul>
+</section>
+
+<section id="source">
+  <h2>Load and save sounds</h2>
+  <h3 id="sound-presets">Browse or save a preset</h3>
+  <p>A new instance starts on <strong>Source</strong> with <strong>Beating Mallet</strong> loaded. Open <strong>Factory Presets</strong> or <strong>User Presets</strong> in the right-hand browser and tap a preset to load it. Find drums under <strong>Factory Presets → Percussion</strong>. Use the arrows below the list to turn pages and <strong>Back</strong> to go up a folder.</p>
+  <p>The arrows beside the preset name step through Factory and User Presets. Tap the name to jump to its folder and page, or tap <strong>Select Preset</strong> to show the libraries when no file is linked.</p>
+  <p>To save the sound, tap <strong>Save Preset</strong>, enter a unique name and tap <strong>Save Preset</strong> again. Names can contain up to 30 letters, digits, spaces, hyphens or underscores.</p>
+  <h3 id="import-wav">Start from a WAV</h3>
+  <ol>
+    <li>Put a WAV file on a drive the MPC can read, then tap <strong>Browse Samples</strong> on Source.</li>
+    <li>Choose the drive and folder, then tap the WAV. Use <strong>Refresh</strong> if the drive is missing.</li>
+    <li>Use <strong>Root Note</strong> to correct the estimated note if the sound plays out of tune. C4 is MIDI note 60 on Source.</li>
+  </ol>
+  <h3 id="starter-partials">Start from a partial design</h3>
+  <p>Harmonculus supports up to 96 partials per voice. To capture the partials of a sound, <a href="#import-wav">import a WAV</a>. To build from an existing design, open <strong>Starter Partials</strong> and choose <strong>Factory</strong> for templates from the <a href="#factory-partials">factory partials pack</a> or <strong>User</strong> for your saved designs. Loading a WAV or design opens the full playback range and switches Loop off. The synth and effect settings carry over.</p>
+  <p>To reuse the partials in another sound, open <strong>Starter Partials</strong>, tap <strong>Save Partials</strong>, enter a unique name and tap <strong>Save Partials</strong> again. The saved CSV appears under <strong>User</strong>. Use <strong>Save Preset</strong> to keep the whole sound, including its synth, effects, playback range and loop settings. <a href="../desktop/#starter-partials">Desktop guide to factory and user partials</a>.</p>
+  <h3 id="edit-partials-on-desktop">Edit individual partials on desktop</h3>
+  <p>Use desktop Harmonculus to draw changes in each partial’s level over time. You can also open a partials CSV in a spreadsheet and edit its frequencies and levels. <a href="../desktop/#sculpt">Edit in Sculpt</a> · <a href="../desktop/#partials-csv">Edit partials in a spreadsheet</a>.</p>
+  <p>To bring the design to the MPC, save it as a partials CSV on your computer. Copy it to the <code>Content/Partials</code> folder on the plug-in’s installation drive, the same folder used for <a href="#factory-partials">installing the factory templates</a>. On the MPC, open <strong>Starter Partials → Factory</strong> and select the file.</p>
+</section>
+
+<section id="playback">
+  <h2>Set playback and loops</h2>
+  <p>Tap the <strong>Source</strong> key again for <strong>Playback</strong>. <strong>Speed</strong> changes playback speed without changing pitch. To use the project tempo, turn on <strong>Tempo Lock</strong> and set <strong>Duration</strong>. With Loop on, Duration is one complete loop, including both directions in Ping-Pong.</p>
+  <figure>
+    <a class="screen-link" href="./images/playback.png" data-screenshot aria-label="Enlarge the Playback screenshot">
+      <img class="screen" src="./images/playback.png" width="1280" height="800" loading="lazy" decoding="async" alt="MPC Playback page with speed, tempo, range and loop controls beside a partial-amplitude graph">
+    </a>
+    <figcaption>Playback with Loop and Ping-Pong on. This capture predates the Kit Mode switch in the header.</figcaption>
+  </figure>
+  <ol>
+    <li>Set the playback range with <strong>Start</strong> and <strong>End</strong>. Times are measured from the start of the source.</li>
+    <li>Turn <strong>Loop</strong> on and set <strong>Loop Start</strong> and <strong>Loop End</strong>. Held notes start at Start and repeat between the loop points.</li>
+    <li>Turn <strong>Ping-Pong</strong> on to alternate directions. When a note enters release, playback continues forwards towards End.</li>
+  </ol>
+  <p>The loop stays inside the playback range. If its points meet, Loop switches off. The graph shows the partials over the playback range and the arrows below it rotate the view in 22.5° steps. Use <a href="#edit-partials-on-desktop">desktop Harmonculus</a> to edit the partials themselves.</p>
+</section>
+
+<section id="sound-design">
+  <h2>Shape and play a sound</h2>
+  <h3 id="voicing">Voicing, pitch and glide</h3>
+  <p>On <strong>Voicing</strong>, set <strong>Mode</strong> to <strong>Poly</strong> for chords, <strong>Mono</strong> to retrigger on each note, or <strong>Legato</strong> to carry playback and envelopes across overlapping notes.</p>
+  <p>Held notes, unison and release tails share six voices on Gen 1 and twelve on Gen 2. Unison allows up to six voices per note on both. In Poly, two unison voices per note allow up to three notes on Gen 1 and six on Gen 2.</p>
+  <p>The last adjustment to <strong>Polyphony</strong> or unison <strong>Voices</strong> takes priority. The other drops if needed. <strong>Detune</strong> offsets the unison pitches and <strong>Spread</strong> sets their stereo width. Imported patches keep their saved counts until you adjust them. A patch can play more of its requested voices on Gen 2.</p>
+  <p>Use <strong>Transpose</strong> for semitones, <strong>Fine Tune</strong> for cents, <strong>Bend Range</strong> for the pitch wheel and <strong>Vintage</strong> for slow pitch drift. Turn on <strong>Glide</strong> and set <strong>Time</strong>. Use <strong>Legato Only</strong> for overlapping notes and <strong>Quantise</strong> for semitone steps.</p>
+  <h3 id="arpeggiator">Arpeggiator</h3>
+  <p>On <strong>Arp</strong>, switch <strong>Arp</strong> on and hold a chord. Set the note order with <strong>Direction</strong>, the range with <strong>Octaves</strong> and the step length with <strong>Division</strong>. <strong>Gate</strong> sets the percentage of each step before the note releases. A MIDI sustain pedal holds the input chord.</p>
+  <h3 id="modulation">Modulation and pad expression</h3>
+  <p>On <strong>Mod</strong>, choose a row for <strong>Filter Cutoff</strong>, <strong>Amp Level</strong> or <strong>Vibrato</strong>. To use the wheel, turn on <strong>Mod Wheel</strong> in that row and set its <strong>Amount</strong>. The Vibrato row also has a <strong>Rate</strong> control.</p>
+  <p>Raise <strong>Lag</strong> on the Vibrato row to ease the rate and depth up as the combined Mod Wheel and Pad Expression input increases. At 100% Lag, a full spin-up takes 2.5 seconds. Reductions take effect immediately, and a neutral combined input cuts the vibrato between phrases. Existing sounds open at 0%, with immediate depth tracking and a fixed rate.</p>
+  <p>For aftertouch, turn on <strong>Pad Expression</strong>, choose <strong>Pad Pressure</strong> under <strong>Pad Source</strong>, and set a nonzero Amount. On MPC One+, use <strong>Preferences → Sequencer → Record Pad Aftertouch Events</strong> to record it.</p>
+  <p>On an MPCe model, open <strong>Q-Link Edit → MPCe Pads</strong> from a Drum Track. In <strong>Project</strong> mode, use <strong>+</strong> to map that pad’s X-Axis and Y-Axis to <strong>MPCe X</strong> and <strong>MPCe Y</strong> on the Harmonculus Plugin track. With Pad Expression on, select the source and set its Amount. X/Y affects the whole track. Play notes and pressure from the instrument pads. <a href="https://cdn.inmusicbrands.com/Software/M310PCFIN26OCT/MPC%20Live%20III%2C%20MPC%20XL%20-%20User%20Guide%20-%20v3.10.pdf#page=349">Akai MPCe Pads instructions</a>.</p>
+  <h3 id="filter-and-envelopes">Filter, envelopes and noise</h3>
+  <p>On <strong>Filter</strong>, turn <strong>Enable</strong> on. Choose low-pass, high-pass or band-pass and a 2- or 4-pole slope, then set <strong>Cutoff</strong>, <strong>Resonance</strong> and <strong>Drive</strong>. <strong>Key Tracking</strong> moves cutoff with the played MIDI note around C4. <strong>Envelope Amt</strong> sets how much the filter envelope moves cutoff and in which direction.</p>
+  <p>On <strong>Envelopes</strong>, the top row shapes the filter and the lower row shapes level. <strong>Velocity</strong> sets how strongly note-on velocity affects level. In the <strong>Noise</strong> column, turn <strong>Enable</strong> on and choose <strong>White</strong>, <strong>Pink</strong>, <strong>Brown</strong> or <strong>Bright</strong> under <strong>Colour</strong>. The filter and amp envelope shape the noise.</p>
+</section>
+
+<section id="effects">
+  <h2>Effects and output</h2>
+  <h3 id="effect-pages">Chorus, delay and reverb</h3>
+  <p>On <strong>FX</strong>, switch on the effects you want and set their <strong>Mix</strong> levels. Choose <strong>Chorus Mode</strong> and use <strong>Signal Order</strong> to set the processing order.</p>
+  <ul>
+    <li><strong>Delay.</strong> Choose Mono, Dual Stereo, Ping-Pong or Ping-Pong Even. Set <strong>Time</strong> in milliseconds, or turn <strong>Sync</strong> on and set a note <strong>Division</strong>. Raise <strong>Feedback</strong> for longer repeats. Use <strong>Ducking</strong> to turn them down while the source plays.</li>
+    <li><strong>Reverb.</strong> Choose a <strong>Room</strong> and set <strong>Reverb Mode</strong> to Mono or Stereo. Use <strong>Predelay</strong> to delay the start of the reverb. <strong>Low Cut</strong>, <strong>High Cut</strong> and <strong>Ducking</strong> shape the wet signal.</li>
+  </ul>
+  <h3 id="output">FET compressor and trim</h3>
+  <p>On <strong>Output</strong>, turn on <strong>Compression</strong>. Adjust <strong>Threshold</strong> while watching <strong>Gain Reduction</strong>, then set <strong>Attack</strong> and <strong>Release</strong>. Use <strong>Soft Clip</strong> for fast peaks.</p>
+  <p><strong>Makeup</strong> sets the compressed level after Soft Clip. <strong>Mix</strong> blends it with the uncompressed signal. <strong>Trim</strong> sets the level after that blend. In Kit Mode these controls apply to the selected pad.</p>
+</section>
+
+<section id="kit-mode">
+  <h2>Build and play kits</h2>
+  <p>Tap <strong>Kit Mode Off</strong> in the header to turn it on, then open <strong>Kit</strong>, the seventh function key. Tap the kit name below the 16 pads to browse <strong>Factory Kits</strong>, <strong>User Kits</strong> or a kit file on a drive. Use the adjacent arrows to step through kits. Turning Kit Mode off keeps the kit and returns to the single synth.</p>
+  <figure>
+    <a class="screen-link" href="./images/kit-mode.png" data-screenshot aria-label="Enlarge the Kit Mode screenshot">
+      <img class="screen" src="./images/kit-mode.png" width="1280" height="800" loading="lazy" decoding="async" alt="MPC Kit page with sixteen pads on the left and Global and Selected Pad controls on the right">
+    </a>
+    <figcaption>Bentley Rhythm Ace Circuit Kit with Circuit Kick selected on A01.</figcaption>
+  </figure>
+  <h3 id="kit-pad-mapping">Map Bank A</h3>
+  <ol>
+    <li>On the Plugin track, choose <strong>Pad Perform → Chromatic</strong> and <strong>Bank A</strong>.</li>
+    <li>On Kit, set <strong>Global → Root Note</strong> to match A01. The default is <strong>C0</strong>, with MIDI notes 24–39 mapped to A01–A16. Check the notes displayed on the tiles.</li>
+    <li>Play the physical pads. Turn on <strong>MIDI Select</strong> if you want incoming hits, including sequence notes, to select the pad you edit.</li>
+  </ol>
+  <p>Kit’s Root Note applies to every Harmonculus instance on the MPC. The Root Note on Source tunes the selected sound.</p>
+  <h3 id="edit-kit-pads">Load and edit a pad</h3>
+  <p>Tap a tile to select its pad silently. Tap <strong>Load Sound</strong> or <strong>Replace Sound</strong> to load a preset. Use <strong>Source</strong> to import a WAV or partial design for the selected pad. <strong>Clear Pad</strong> empties it.</p>
+  <p>Set <strong>Pitch</strong>, <strong>Fine Tune</strong>, <strong>Pan</strong> and <strong>Trim</strong> on Kit. Assign pads to the same <strong>Mute Group</strong> to have one hit cut the others, such as a closed hi-hat cutting an open one. The sound pages edit the selected pad. All pads share the instance’s voice limit, including unison and release tails.</p>
+  <h3 id="kit-effect-buses">Send a pad to an effect bus</h3>
+  <p>On <strong>FX</strong>, choose <strong>Bus A</strong>, <strong>Bus B</strong> or <strong>Bus C</strong> and set up its effects. On Kit, raise the matching <strong>Send A</strong>, <strong>Send B</strong> or <strong>Send C</strong> for the pad. The sends follow its compression, Trim and pan.</p>
+  <p>Kit Mode uses the shared buses in place of the pad preset’s insert effects. <strong>Return %</strong> sends part of an effect’s wet signal to the kit mix and passes the rest to the next enabled effect. The last enabled effect returns its full wet signal. For parallel delay and reverb, put them on separate buses and raise both sends.</p>
+  <h3 id="save-a-kit">Save the kit or a pad sound</h3>
+  <p>Tap <strong>Save Kit</strong>, name the kit and tap <strong>Save Kit</strong> again. To save the selected pad sound on its own, use <strong>Save Preset</strong> on Source. This saves it to User Presets and updates the pad’s name.</p>
+  <p>An asterisk marks a sound or kit that differs from its preset. Some factory pads show one as soon as a kit loads because the kit sets their pitch or Trim. The MPC project saves the kit, selected pad and single synth.</p>
+</section>
+
+<section id="q-links">
+  <h2>Use Q-Links</h2>
+  <h3 id="track-q-links">Track mode</h3>
+  <p>Use <strong>Track</strong> for fixed assignments across pages. On MPC One+, hold <strong>Q-Link</strong> and tap the music-note Track tile between <strong>Project 1</strong> and <strong>Pad Scene</strong>. Briefly press Q-Link to advance banks. Knob 1 is at the top. In Kit Mode these controls edit the selected pad.</p>
+  <div class="guide-table">
+    <table>
+      <caption>Track mode banks</caption>
+      <thead><tr><th scope="col">Bank</th><th scope="col">Knob 1</th><th scope="col">Knob 2</th><th scope="col">Knob 3</th><th scope="col">Knob 4</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>Filter Cutoff</td><td>Resonance</td><td>Drive</td><td>Filter Envelope Amount</td></tr>
+        <tr><th scope="row">2</th><td>Filter Attack</td><td>Filter Decay</td><td>Filter Sustain</td><td>Filter Release</td></tr>
+        <tr><th scope="row">3</th><td>Amp Attack</td><td>Amp Decay</td><td>Amp Sustain</td><td>Amp Release</td></tr>
+        <tr><th scope="row">4</th><td>Output Trim</td><td>Compressor Threshold</td><td>Transpose</td><td>Vintage</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 id="screen-q-links">Screen mode</h3>
+  <p><strong>Screen</strong> mode uses the assignments for the active page. Touch a mapped control to select its bank. Each bank starts at the top knob on MPC One+.</p>
+  <div class="guide-table">
+    <table>
+      <caption>Screen mode banks by page</caption>
+      <thead><tr><th scope="col">Page</th><th scope="col">First bank, top to bottom</th><th scope="col">Later banks</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Source</th><td>Root Note</td><td>None</td></tr>
+        <tr><th scope="row">Playback</th><td>Start, End, Loop Start, Loop End</td><td>Speed, Tempo Lock and Duration, then Loop and Ping-Pong</td></tr>
+        <tr><th scope="row">Voicing</th><td>Transpose, Fine Tune, Bend Range, Vintage</td><td>Unison, then Mode and Polyphony, then Glide</td></tr>
+        <tr><th scope="row">Arp</th><td>Direction, Octaves, Division, Gate</td><td>Arp On/Off</td></tr>
+        <tr><th scope="row">Mod</th><td>Cutoff Depth, Amp Depth, Vibrato Depth, Vibrato Rate</td><td>Pad Sources and Pad Expression, then Mod Wheel routing and Vibrato Lag</td></tr>
+        <tr><th scope="row">Filter</th><td>Cutoff, Resonance, Drive, Envelope Amt</td><td>Enable, Type, Slope and Key Tracking</td></tr>
+        <tr><th scope="row">Envelopes</th><td>Filter Attack, Decay, Sustain, Release</td><td>Amp ADSR, then Velocity</td></tr>
+        <tr><th scope="row">FX</th><td>Chorus Mix, Delay Mix, Reverb Mix, Signal Order</td><td>Effect switches and Chorus Mode</td></tr>
+        <tr><th scope="row">Delay</th><td>Mix, Time, Feedback, Loss</td><td>Enable, Mode, Sync and Division, then Ducking, Diffusion, Low Cut and High Cut</td></tr>
+        <tr><th scope="row">Reverb</th><td>Mix, Room, Predelay, Ducking</td><td>Low Cut and High Cut, then Enable and Mode</td></tr>
+        <tr><th scope="row">Output</th><td>Threshold, Attack, Release, Trim</td><td>Compression, Soft Clip, Mix and Makeup</td></tr>
+        <tr><th scope="row">Kit</th><td>Pitch, Fine Tune, Pan, Trim</td><td>Mute Group, Send A, Send B and Send C</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="system">
+  <h2>System settings and troubleshooting</h2>
+  <h3 id="check-for-updates">Check for updates</h3>
+  <p><strong>System</strong> shows the <a href="https://mpc.ruminantaudioworks.com/harmonculus/">Harmonculus MPC product address</a> before you check for updates. Open it on a phone or computer for release and download information. With your MPC online, tap <strong>Check for updates</strong> to compare the running and available revisions.</p>
+  <p>To install on the MPC, open <strong>RAW MPC Plugin Loader</strong>, refresh <strong>RAW Catalogue</strong> and select <strong>Harmonculus</strong>. Save your project before installing the update and restarting MPC.</p>
+  <h3 id="high-quality">High Quality</h3>
+  <p><strong>System → High Quality</strong> defaults to Off to save CPU. Turn it on to reduce aliasing from the filter and Soft Clip on bright or heavily driven sounds. The setting applies to all Harmonculus instances on the MPC. Changing it briefly fades the output.</p>
+  <h3 id="troubleshooting">If something is missing</h3>
+  <ul>
+    <li><strong>Harmonculus is missing from External Plugins.</strong> Check that the ZIP matches your MPC generation, the installation drive is connected and <strong>External Plugin Support</strong> is on. Save your project and restart MPC after changing the setup.</li>
+    <li><strong>A file is missing.</strong> Check the drive and tap <strong>Refresh</strong>. <strong>Browse Samples</strong> lists WAVs, <strong>Starter Partials</strong> lists partials CSVs and the preset browsers list <code>.hmpreset</code> files.</li>
+    <li><strong>Kit pads don’t play as expected.</strong> Match <strong>Global → Root Note</strong> to A01 in Bank A’s <strong>Chromatic</strong> layout. Compare the tile’s displayed MIDI number with the incoming note.</li>
+    <li><strong>All four graph slots are in use.</strong> You can still play and edit the range and loop. Remove an unused Harmonculus instance to free a graph slot.</li>
+    <li><strong>Opening a hardware project in MPC Desktop.</strong> Install the desktop VST2 version of Harmonculus, then enable and scan the system VST2 folder in MPC Desktop.</li>
+  </ul>
+  <p><a href="https://mpc.ruminantaudioworks.com/#community">Get MPC support</a>.</p>
+</section>
+</article>

@@ -1,0 +1,14 @@
+{
+  "vendor": "Ruminant Audio Works",
+  "plugins": [
+    {
+      "name": "Harmonculus",
+      "version": "0.8.0",
+      "platform": "all",
+      "download_url": "https://www.ruminantaudioworks.com/harmonculus/#download",
+      "release_notes_url": "https://www.ruminantaudioworks.com/harmonculus/releases/",
+      "category": "Synth",
+      "subtype": "Additive resynthesis"
+    }
+  ]
+}

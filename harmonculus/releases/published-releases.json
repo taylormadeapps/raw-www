@@ -1,0 +1,55 @@
+{
+  "currentVersion": "0.8.0",
+  "releases": [
+    {
+      "version": "0.8.0",
+      "published": "2026-12-11",
+      "notesHtml": "<p>Harmonculus 0.8.0 adds Vibrato Lag. Rate and depth ease in as the mod wheel and selected expression rise. Reductions are immediate, and older patches open at 0% Lag.</p>"
+    },
+    {
+      "version": "0.7.0",
+      "published": "2026-12-05",
+      "notesHtml": "<p>Harmonculus 0.7.0 adds a standalone app for macOS, Windows and Linux, so you can play it without a DAW. Choose your audio interface and MIDI keyboard in Audio/MIDI Settings and set the tempo in the bar above the instrument. Windows offers ASIO, and Linux plays through ALSA or JACK. In AUv2 and VST3, each kit pad can send its dry sound to one of sixteen mono outputs, with Also to Main to keep it in the stereo mix. Modern keeps more low end as you raise the ladder's Resonance, and Constant makes Glide Time the time to glide one octave. The preset browsers remember their Factory, User, rating and Highest rated settings, and the preset arrows follow them. Kits that use the new outputs and sounds saved with Modern on need 0.7.0 or later. The Harmonculus Factory Partials pack is now v2.</p>"
+    },
+    {
+      "version": "0.6.3",
+      "published": "2026-12-02",
+      "notesHtml": "<p>Harmonculus 0.6.3 is a smaller download. The factory partial designs for Starter Partials now come as a separate download, the Harmonculus Factory Partials pack, with install steps in the Harmonculus guide. The installer creates an empty Factory Partials folder for the pack, and upgrading keeps a pack that is already installed. Factory presets and kits are unchanged.</p>"
+    },
+    {
+      "version": "0.6.1",
+      "published": "2026-12-02",
+      "notesHtml": "<p>Harmonculus 0.6.1 revoices the factory presets so they no longer drive the output compressor hard. Pads, drones and other held sounds keep their sustain open instead of pumping, no instrument preset uses an instant compressor attack, and each preset's level is set with Output Trim so its peaks sit at about -12 dBFS. Percussion presets return to their original compression, and the factory kits are unchanged. Reload a factory preset in a saved project to hear its new voicing.</p>"
+    },
+    {
+      "version": "0.6.0",
+      "published": "2026-12-02",
+      "notesHtml": "<p>Harmonculus 0.6.0 has a redesigned hardware-style editor, with a brushed-metal faceplate, amber readouts behind glass and lamp keys. Choose from nine faceplate colours in About and make one your default, or give an instance its own colour, saved with your DAW project. A project with an individually coloured instance needs 0.6.0 or later to open. Sculpt remembers your brush sizes and refines its 3D brush edits, and About can now check for updates.</p>"
+    },
+    {
+      "version": "0.5.1",
+      "published": "2026-11-30",
+      "notesHtml": "<p>Harmonculus 0.5.1 makes the desktop activation screen clearer: try it free for 14 days with no account or card, buy a licence, or activate one you already own. The activation screen now uses the Harmonculus shell logo. This update is available for macOS, Linux and Windows.</p>"
+    },
+    {
+      "version": "0.5.0",
+      "published": "2026-11-29",
+      "notesHtml": "<p>Harmonculus 0.5.0 adds more precise 3D brush editing in Sculpt, a partial phase readout and clearer playback controls. Output Trim now sits after the compressor, with makeup gain for parallel compression. The factory presets and kits have been revoiced for the revised gain staging.</p>"
+    },
+    {
+      "version": "0.4.0",
+      "published": "2026-11-25",
+      "notesHtml": "<p>Adds Kit Mode: build a drum kit from up to 16 Harmonculus sounds, each with its own pitch, pan, trim, mute group and three sends to shared effect buses, or start from 65 factory kits. The FET compressor gains Makeup and a Mix control for parallel compression. Harmonculus for Akai MPC is available separately.</p>"
+    },
+    {
+      "version": "0.3.0",
+      "published": "2026-11-24",
+      "notesHtml": "<p>Adds a Noise oscillator with White, Pink, Brown and Bright colours, plus 365 drum and percussion presets. The factory library now includes 730 presets and 730 partial designs. Harmonculus for Akai MPC is available separately.</p>"
+    },
+    {
+      "version": "0.2.0",
+      "published": "2026-11-21",
+      "notesHtml": "<p>Harmonculus 0.2.0 Early Access for macOS, Windows and Linux.</p>\n<p>The universal macOS installer supports Apple silicon and Intel on macOS 12 or later and includes VST2, VST3, AU and AAX. The signed Windows x64 installer includes VST2, VST3 and AAX Native. The Linux x86-64 and ARM64 archives support glibc 2.35 or later and include VST2 and VST3. Extract the archive and run <code>bash install.sh</code> as your normal DAW user. Every package includes 365 factory presets and 365 factory partials. OpenPGP signatures, checksums and the Linux publisher key are in the Linux verification download.</p>\n<p><strong>Upgrading on Linux.</strong> If you saved editable presets or partials in an earlier build, copy them from the matching folders under <code>~/.config/Ruminant Audio Works/Harmonculus/</code> (or your previous library location) into <code>Presets</code> and <code>Partials</code> under <code>~/Ruminant Audio Works/Harmonculus/</code>. Keep both copies if filenames conflict.</p>\n<p><strong>Upgrading on macOS.</strong> If you saved editable presets or partials in an earlier build, copy the contents of the <code>Presets</code> and <code>Partials</code> folders from <code>~/Library/Application Support/Ruminant Audio Works/Harmonculus/</code> into the matching folders under <code>~/Documents/Ruminant Audio Works/Harmonculus/</code>. Keep both copies if filenames conflict.</p>\n<p><strong>Upgrading on Windows.</strong> If you saved editable presets or partials in an earlier build, copy the files from <code>Presets</code> and <code>Partials</code> under <code>%APPDATA%\\Ruminant Audio Works\\Harmonculus</code> into the matching folders under <code>Ruminant Audio Works\\Harmonculus</code> in Documents. Keep both copies if filenames conflict.</p>"
+    }
+  ]
+}

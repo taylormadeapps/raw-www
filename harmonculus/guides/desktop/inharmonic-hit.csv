@@ -1,0 +1,12 @@
+harmonculus_partials,2
+root_frequency_hz,220
+slice_interval_seconds,0.02
+parameter,partial_1,partial_2
+frequency_hz,220,613
+initial_phase_radians,0,0
+slice,partial_1,partial_2
+0,0.4,0.25
+1,,0.1
+2,0.18,0.02
+3,0.06,0
+4,0,

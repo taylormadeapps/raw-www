@@ -1,0 +1,302 @@
+<nav class="guide-toc" aria-label="On this page">
+    <p>On this page</p>
+    <ul>
+        <li><a href="#install">Installation</a></li>
+        <li><a href="#factory-partials">Factory partials</a></li>
+        <li><a href="#activation">Activation</a></li>
+        <li><a href="#app">Standalone app</a></li>
+        <li><a href="#first-sound">First sound</a></li>
+        <li><a href="#sculpt">Sculpt</a></li>
+        <li><a href="#starter-partials">Starter and user partials</a></li>
+        <li><a href="#partials-csv">Edit partials in a spreadsheet</a></li>
+        <li><a href="#play">Play</a></li>
+        <li><a href="#effects">Effects</a></li>
+        <li><a href="#kit">Kit</a></li>
+        <li><a href="#presets">Presets and saving</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+    </ul>
+</nav>
+
+<article class="guide-content">
+    <section id="install" aria-labelledby="install-heading">
+        <h2 id="install-heading">Install Harmonculus</h2>
+        <p><a href="../../#download">Download Harmonculus</a> and close your DAW before installing. Reopen the DAW and add Harmonculus to an instrument track, or <a href="#app">open the Harmonculus app</a>.</p>
+        <dl>
+            <dt>macOS 12 or later</dt>
+            <dd>Run the universal <code>.pkg</code> installer. It supports Apple Silicon and Intel and includes Audio Unit (AUv2), VST3, VST2, AAX Native and the Harmonculus app.</dd>
+            <dt>Windows x64</dt>
+            <dd>Run the <code>.exe</code> installer and choose the formats you need. It includes VST3, VST2, AAX Native and the Harmonculus app. For VST2, add <code>Program Files\Common Files\VST2</code> to your DAW’s scan paths.</dd>
+            <dt>Linux x86-64 or ARM64, glibc 2.35 or later</dt>
+            <dd>Extract the archive for your architecture and run <code>bash install.sh</code> from that folder as the user who runs the DAW. VST2 installs to <code>~/.vst/</code> and VST3 to <code>~/.vst3/</code>. For custom scan paths, copy the VST2 file or the complete VST3 bundle to the folder your DAW scans. The Harmonculus app installs to <code>~/.local/bin/harmonculus</code>, in your applications menu under Sound &amp; Video or Multimedia.</dd>
+        </dl>
+        <p>Click the RAW badge in the footer to open About. <strong>Release history</strong> opens the desktop release page in your browser. Use <strong>Check for updates</strong> to look for a newer version. Choose <strong>Download update</strong> if an installer is available for your platform. Close your DAW before installing.</p>
+    </section>
+
+    <section id="factory-partials" aria-labelledby="factory-partials-heading">
+        <h2 id="factory-partials-heading">Install the factory partials</h2>
+        <p>The Harmonculus Factory Partials pack is a separate download. It holds 730 partial designs, one for every instrument and percussion factory preset, for <strong>Starter Partials…</strong>. The installer creates an empty <strong>Factory Partials</strong> folder for it.</p>
+        <ol>
+            <li><a href="https://github.com/taylormadeapps/harmonculus-factory-partials/releases/download/v2/Harmonculus-Factory-Partials-v2.zip">Download the Harmonculus Factory Partials pack</a> (125 MB) and extract the ZIP.</li>
+            <li>In Harmonculus, open <strong>Starter Partials…</strong> and choose <strong>Open Factory Folder</strong>.</li>
+            <li>Copy everything inside the pack’s <strong>Factory Partials</strong> folder into the folder that opens. macOS asks for an administrator password. Windows may ask for administrator permission.</li>
+            <li>Close and reopen <strong>Starter Partials…</strong>.</li>
+        </ol>
+        <dl>
+            <dt>macOS</dt>
+            <dd><code>/Library/Application Support/Ruminant Audio Works/Harmonculus/Factory Partials</code></dd>
+            <dt>Windows</dt>
+            <dd><code>C:\ProgramData\Ruminant Audio Works\Harmonculus\Factory Partials</code></dd>
+            <dt>Linux</dt>
+            <dd><code>~/.local/share/Ruminant Audio Works/Harmonculus/Factory Partials</code>, or under <code>$XDG_DATA_HOME</code> when it is set to an absolute path</dd>
+        </dl>
+        <p>The pack includes these steps as a README for each platform. Harmonculus updates keep the pack. To turn any factory preset into a partial design without the pack, load the preset, open <strong>Starter Partials…</strong> and choose <strong>Save Partials As…</strong>.</p>
+    </section>
+
+    <section id="activation" aria-labelledby="activation-heading">
+        <h2 id="activation-heading">Activate the trial or your licence</h2>
+        <h3 id="trial-to-paid">Bought Harmonculus during your trial?</h3>
+        <p>Harmonculus hides the activation screen while your trial is active. To activate your paid licence online or offline, first deactivate the trial on this computer. Playback stops until you activate your licence.</p>
+        <ol>
+            <li>Click the <strong>RAW badge</strong> in the footer to open <strong>About Harmonculus</strong>.</li>
+            <li>Check <strong>Status</strong>. If it says <strong>Trial active</strong>, choose <strong>Deactivate…</strong> and confirm with <strong>Deactivate</strong>. If it says <strong>Active</strong>, your paid licence is already in use.</li>
+            <li>When the status changes to <strong>Deactivated</strong>, click <strong>Close</strong> to reveal the activation screen.</li>
+        </ol>
+        <p>Continue with <a href="#activate-online">online activation</a> or <a href="#activate-offline">offline activation</a>.</p>
+        <h3 id="activate-online">Activate online</h3>
+        <p>Choose <strong>Activate online</strong>. In your browser, start a free 14-day trial without an account or card, buy a licence or sign in to activate a licence you own. Return to your DAW once activation completes. Online activation works offline for up to seven days after the last successful check, then requires a connection.</p>
+        <h3 id="activate-offline">Activate offline with a paid licence</h3>
+        <ol>
+            <li>Choose <strong>No internet? Activate offline</strong> and use <strong>Save machine file…</strong> to export the request.</li>
+            <li>On a connected device, exchange the machine file for a licence file through the <a href="https://ruminantaudioworks.moonbase.sh/activate">activation page</a>.</li>
+            <li>On the offline computer, select or drop the returned <code>.mb</code> file into Harmonculus and click <strong>Activate offline</strong>.</li>
+        </ol>
+        <h3>Check your licence</h3>
+        <p>Open <strong>About Harmonculus</strong> from the RAW badge in the footer or from the activation screen to check your version, licence status or trial days remaining. Use <strong>Deactivate…</strong> to remove activation from this computer.</p>
+    </section>
+
+    <section id="app" aria-labelledby="app-heading">
+        <h2 id="app-heading">Play without a DAW</h2>
+        <p>The Harmonculus app plays the instrument through your audio interface and MIDI keyboard. It uses the same activation as the plug-ins. Open it from Applications on macOS, the Start menu on Windows, or Sound &amp; Video, or Multimedia, in your Linux applications menu.</p>
+        <p>The bar above the instrument holds <strong>Tempo</strong> and <strong>Audio/MIDI Settings</strong>. Tempo Lock, the arpeggiator and tempo-synced effects follow <strong>Tempo</strong>, from 20 to 300 BPM. <strong>Audio/MIDI Settings</strong> chooses the audio output, sample rate, buffer size and MIDI inputs. Every MIDI input starts enabled the first time you open the app.</p>
+        <dl>
+            <dt>macOS</dt>
+            <dd>Plays through Core Audio.</dd>
+            <dt>Windows</dt>
+            <dd>Plays through Windows Audio, DirectSound or ASIO.</dd>
+            <dt>Linux</dt>
+            <dd>Plays through ALSA, or through JACK while a JACK server runs.</dd>
+        </dl>
+        <p>The app remembers the sound, tempo, audio and MIDI settings and window position when you quit. If it cannot save or read them, it tells you.</p>
+    </section>
+
+    <section id="first-sound" aria-labelledby="first-sound-heading">
+        <h2 id="first-sound-heading">Play your first sound</h2>
+        <ol>
+            <li>Click the preset name in the footer. Open <strong>Factory → Analogue Dreams → Bass &amp; Plucks</strong> and select <strong>Beating Mallet</strong>.</li>
+            <li>Play a MIDI clip on the instrument track or play your keyboard. For live input, arm or monitor the track as your DAW requires.</li>
+            <li>Click other presets to try them while the browser stays open. Double-click a preset or press <kbd>Return</kbd> on it to load it and close the browser.</li>
+        </ol>
+        <figure>
+            <a class="screen-link" href="../../images/preset-browser.webp" data-screenshot aria-label="Enlarge the preset browser screenshot">
+                <img class="screen" src="../../images/preset-browser.webp" width="1440" height="1095" loading="lazy" decoding="async"
+                    alt="The preset browser shows the Analogue Dreams bank, the Driven Double Saw Bass preset and star ratings.">
+            </a>
+            <figcaption>Beating Mallet is at the top of the right-hand column.</figcaption>
+        </figure>
+        <p>Click the <strong>?</strong> immediately to the left of the RAW badge to turn hover instructions on or off. It starts on and remembers your choice across DAW restarts. Full file paths and partial frequencies remain available on hover.</p>
+    </section>
+
+    <section id="sculpt" aria-labelledby="sculpt-heading">
+        <h2 id="sculpt-heading">Capture and sculpt partials</h2>
+        <p>Harmonculus plays up to <strong>96 partials per voice</strong>. Each partial is a sine wave with its own frequency, starting phase and level over time. The notes you play transpose the whole sound. Partial frequencies can be inharmonic, falling between the whole-number multiples of the root. This helps give many factory percussion presets their metallic, bell-like sound.</p>
+        <h3>Capture a sound from a sample</h3>
+        <ol>
+            <li>Choose <strong>Import sample</strong> on <strong>Sculpt</strong> or drop one audio file onto Harmonculus. Try a single sustained note or a resonant hit. Harmonculus finds the partial frequencies in the opening of the sound and measures how their levels change through the sample. If analysis fails, the alert gives the reason and the current sound stays loaded.</li>
+            <li>Play MIDI notes to hear the analysed sound. Click <strong>Preview</strong> to hear the original. If the analyser guessed the wrong note, set <strong>Root</strong> to the note you recorded.</li>
+        </ol>
+        <p>To start from an existing sound, load a <a href="#starter-partials">factory partial template</a>. To choose your own frequencies and starting phases, <a href="#partials-csv">edit the partials in a spreadsheet</a>.</p>
+        <h3 id="edit-partials-in-2d">Select and edit one partial in 2D</h3>
+        <ol>
+            <li>Drag the middle handle on the <strong>Range</strong> rail to choose a time slice. Each bar in the lower 2D graph shows a partial’s level at that moment.</li>
+            <li>Set <strong>Time Brush</strong> and <strong>Freq Brush</strong> to <strong>1%</strong> to isolate one partial at one slice.</li>
+            <li>Click the bar to select the partial. Check its number, frequency, level and starting phase in the readout at the top right of the 2D graph.</li>
+            <li>Drag straight up or down on the bar to change its level. With the graph focused, <kbd>Left</kbd> and <kbd>Right</kbd> select a partial. <kbd>Up</kbd> and <kbd>Down</kbd> adjust its level by 1 dB. Drag across the bars to draw the levels of several partials at the selected time.</li>
+        </ol>
+        <p>The graphs edit the levels of the loaded partials. To add partials or set their individual frequencies or starting phases, edit the <a href="#partials-csv">partials CSV</a> and load it again.</p>
+        <figure>
+            <a class="screen-link" href="../../images/spectral-editor.webp" data-screenshot aria-label="Enlarge the Sculpt screenshot">
+                <img class="screen" src="../../images/spectral-editor.webp" width="1440" height="1095" loading="lazy" decoding="async"
+                    alt="The Sculpt tab shows coloured partial ridges over time in the upper 3D plot and one editable time slice in the lower 2D plot.">
+            </a>
+            <figcaption>Crossing Harmonic Bands has 45 partials. The bars below the rails show their levels at the selected slice.</figcaption>
+        </figure>
+        <h3 id="edit-partials-over-time">Draw a partial’s level over time</h3>
+        <ul>
+            <li>In the upper 3D graph, drag along a partial’s ridge to draw its level over time. Keep <strong>Freq Brush</strong> at 1% to isolate that partial.</li>
+            <li>Hold <kbd>Command</kbd> on macOS or <kbd>Ctrl</kbd> on Windows and Linux to draw across partials in the selected slice. Widen <strong>Time Brush</strong> or <strong>Freq Brush</strong> to reach nearby slices or partials. The change fades to zero at the brush edge.</li>
+            <li>Hold <kbd>Shift</kbd> and drag along time to move whole slices. The grabbed partial follows the cursor. Other sounding partials keep following your vertical movement even when the grabbed partial reaches the floor or ceiling. Their cuts stop just above silence. Only <strong>Time Brush</strong> sets how far this edit fades past the stroke.</li>
+        </ul>
+        <p>Right-drag to rotate the 3D graph. Scroll or pinch to zoom. Undo with <kbd>Command</kbd>+<kbd>Z</kbd> on macOS or <kbd>Ctrl</kbd>+<kbd>Z</kbd> on Windows and Linux. Add <kbd>Shift</kbd> to redo.</p>
+        <h3>Set the range, loop and speed</h3>
+        <p>Drag the upper grip on the playback rail to set the start and the lower grip to set the end. Turn on <strong>Loop</strong> and set its points on the second rail. The loop repeats while you hold a note. <strong>Ping-Pong</strong> alternates between forward and backward playback. When you release the key, playback continues forward during the VCA release.</p>
+        <p>Use <strong>Speed</strong> to change playback time independently of pitch. For a duration tied to the DAW tempo, enable <strong>Tempo Lock</strong> and choose a note length or number of bars. With Loop on, that duration covers one full cycle, including both directions in Ping-Pong. Turning Tempo Lock off restores the manual Speed setting.</p>
+        <p><strong>Reset Sample</strong> restores the partials and root note from the original analysis or starter design.</p>
+    </section>
+
+    <section id="starter-partials" aria-labelledby="starter-partials-heading">
+        <h2 id="starter-partials-heading">Use factory templates and save your own partials</h2>
+        <dl>
+            <dt>Start with a factory template</dt>
+            <dd>Install the <a href="#factory-partials">Factory Partials pack</a>, then choose <strong>Sculpt → Starter Partials… → Factory</strong>. The 730 templates follow the instrument and percussion preset folders. Try a metallic percussion template to see how partials at irregular frequencies decay at different rates.</dd>
+            <dt>Save an edited design</dt>
+            <dd>After editing a template or analysing a sample, choose <strong>Starter Partials… → Save Partials As…</strong>. Give the design a name and reopen it from <strong>User</strong>. Choose <strong>Open User Folder</strong> to find the CSV on disk, organise your library or copy a CSV into it.</dd>
+            <dt>Load a CSV from another folder</dt>
+            <dd>Choose <strong>Starter Partials… → Open Partial CSV…</strong> and select the file. Use <strong>Save Partials As…</strong> to keep a copy in your user library.</dd>
+        </dl>
+        <p>A partials CSV stores the root frequency, slice timing, partial frequencies, starting phases and levels. Loading one replaces the source, opens the full playback range and switches Loop off. Your current synth and effects settings carry on. To keep the complete sound, including the range and loop, use <a href="#presets">Save Preset As…</a>.</p>
+    </section>
+
+    <section id="partials-csv" aria-labelledby="partials-csv-heading">
+        <h2 id="partials-csv-heading">Edit partials in a spreadsheet</h2>
+        <p>Open a Harmonculus partials CSV in Excel, LibreOffice Calc or another spreadsheet app. Each partial has its own column, so you can change frequencies, reshape several envelopes together or fill down a formula to design a decay.</p>
+        <ol>
+            <li>Load a factory template or analyse a sample, then choose <strong>Starter Partials… → Save Partials As…</strong>. Use <strong>Open User Folder</strong> to find the CSV. You can also start with the <a href="inharmonic-hit.csv" download>two-partial example</a>.</li>
+            <li>Open the CSV in your spreadsheet app. If it asks how to split the data, choose comma-separated columns. Keep the first row as data.</li>
+            <li>Edit the cells in the partial columns. In the example, try changing the second partial’s frequency from 613 to 700 Hz on the <code>frequency_hz</code> row. To change how quickly it fades, edit the values further down that column in the numbered slice rows.</li>
+            <li>Save or export a new comma-delimited CSV. Use a decimal point, as in <code>0.02</code>. If you used formulas, keep a spreadsheet copy and export the calculated values.</li>
+            <li>Back in Harmonculus, select <strong>Starter Partials… → Open Partial CSV…</strong> and choose your export. Play A3 to hear the example at its written pitch.</li>
+        </ol>
+        <p><strong>Export check.</strong> Excel and Calc can add empty cells after column B in the first three rows when they save a CSV. If those rows end in extra commas, open the exported copy in a text editor and remove those commas. Keep every partial column from the <code>parameter</code> row onwards. If your spreadsheet drops a trailing blank from a slice, enter the previous slice’s level explicitly.</p>
+        <div id="partials-worksheet" class="guide-table">
+            <table>
+                <caption>Two-partial example as it appears in a worksheet</caption>
+                <thead>
+                    <tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row"><code>harmonculus_<wbr>partials</code></th><td>2</td><td></td></tr>
+                    <tr><th scope="row"><code>root_<wbr>frequency_<wbr>hz</code></th><td>220</td><td></td></tr>
+                    <tr><th scope="row"><code>slice_<wbr>interval_<wbr>seconds</code></th><td>0.02</td><td></td></tr>
+                    <tr><th scope="row"><code>parameter</code></th><td><code>partial_1</code></td><td><code>partial_2</code></td></tr>
+                    <tr><th scope="row"><code>frequency_<wbr>hz</code></th><td>220</td><td>613</td></tr>
+                    <tr><th scope="row"><code>initial_<wbr>phase_<wbr>radians</code></th><td>0</td><td>0</td></tr>
+                    <tr><th scope="row"><code>slice</code></th><td><code>partial_1</code></td><td><code>partial_2</code></td></tr>
+                    <tr><th scope="row">0</th><td>0.4</td><td>0.25</td></tr>
+                    <tr><th scope="row">1</th><td></td><td>0.1</td></tr>
+                    <tr><th scope="row">2</th><td>0.18</td><td>0.02</td></tr>
+                    <tr><th scope="row">3</th><td>0.06</td><td>0</td></tr>
+                    <tr><th scope="row">4</th><td>0</td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>The example combines a 220 Hz partial with an inharmonic 613 Hz partial that decays faster. The slices are 20 ms apart, so both are silent by slice 4 at 80 ms.</p>
+        <ul>
+            <li>Keep the row names and order shown. To add a partial, add a column to the right and give it the next number in both the <code>parameter</code> and <code>slice</code> rows. Fill in its frequency, phase and slice levels. You can have up to 96 partials in a file up to 4 MiB.</li>
+            <li><code>root_frequency_hz</code> sets the pitch reference. It must be above 0 Hz and at most 20,000 Hz. The partial frequencies on the <code>frequency_hz</code> row can range from 0 to 20,000 Hz and can use any ratio to the root. Set <code>initial_phase_radians</code> to zero for each partial unless you want a particular starting phase.</li>
+            <li>Include 2 to 1,024 slice rows, numbered consecutively from 0. A slice’s time is its number multiplied by <code>slice_interval_seconds</code>. The interval must be at least one microsecond and the final slice must fall within 300 seconds. Harmonculus interpolates levels between slices.</li>
+            <li>Use <code>0</code> for silence and <code>1</code> for unity. The file accepts linear amplitudes from 0 to 16. Fill every level in slice 0. In later slices an empty cell repeats the level from the row above. In the example, the first partial stays at 0.4 in slice 1 and the second stays silent in slice 4.</li>
+        </ul>
+        <p>For an older version 1 design, open and save it in Harmonculus to get the version 2 worksheet layout shown here.</p>
+    </section>
+
+    <section id="play" aria-labelledby="play-heading">
+        <h2 id="play-heading">Set how the sound plays</h2>
+        <p>Set <strong>Play Mode</strong> to <strong>Poly</strong> for chords, <strong>Mono</strong> to retrigger on each note, or <strong>Legato</strong> to continue playback and envelopes across overlapping notes. Raise the <strong>Voices</strong> knob under <strong>Unison</strong> to layer voices per note. In Poly, that can reduce how many notes you can play at once. The <strong>Polyphony</strong> knob in <strong>Voice</strong> sets that note limit.</p>
+        <ul>
+            <li>Use the <strong>VCA Envelope</strong> to shape the note’s volume. Attack sets how fast it rises, Decay how fast it falls to Sustain, and Release how long it fades after you let go.</li>
+            <li>Enable <strong>Filter</strong> and set <strong>Filter Mode</strong>, <strong>Cutoff</strong> and <strong>Resonance</strong>. <strong>Cutoff</strong> is the largest knob on Play and sits in <strong>Ladder Filter</strong>. The <strong>VCF Envelope</strong> moves the cutoff as the note plays. Use <strong>Amount</strong> to set how far it moves and in which direction.</li>
+            <li>Switch on <strong>Modern</strong> beside <strong>Filter</strong> in <strong>Ladder Filter</strong> to retain more low end as you raise <strong>Resonance</strong> in either low-pass mode. The choice is saved per sound. Sounds saved before Modern was added open with it off. A preset saved with Modern on requires an updated version of Harmonculus.</li>
+            <li>In the <strong>Modulation Matrix</strong>, tick <strong>Mod Wheel</strong> on the row you want to control and set its <strong>Amount</strong>. With <strong>MPE</strong> on, each row also accepts one of Pitch (X), Slide (Y) or Pressure (Z) per note.</li>
+            <li>Raise <strong>Lag</strong> beside <strong>Speed</strong> to ease the Vibrato rate and depth up as the combined input increases. The Mod Wheel and selected MPE source add together within the set range. At 100% Lag, a full spin-up takes 2.5 seconds. Reductions take effect immediately, and a neutral combined input cuts the vibrato between phrases. Existing sounds open at 0%, with immediate depth tracking and a fixed speed.</li>
+            <li>Use <strong>Arp</strong> to play held notes as a sequence and set <strong>Direction</strong> to choose their order. <strong>Division</strong> sets the step length and <strong>Gate</strong> sets when the note releases within that step.</li>
+            <li><strong>Noise</strong> adds noise before the filter. Use the <strong>Gain</strong> knob below <strong>Colour</strong> to blend it with the partials. <strong>Compress</strong> enables the FET compressor.</li>
+        </ul>
+        <figure>
+            <a class="screen-link" href="../../images/performance-editor.webp" data-screenshot aria-label="Enlarge the Play screenshot">
+                <img class="screen" src="../../images/performance-editor.webp" width="1440" height="1095" loading="lazy" decoding="async"
+                    alt="The Play tab has voice, pitch, glide, unison, modulation and arpeggiator controls above the envelopes, ladder filter and FET compressor.">
+            </a>
+            <figcaption>Drag the envelope points or type exact values in the readouts below the knobs.</figcaption>
+        </figure>
+    </section>
+
+    <section id="effects" aria-labelledby="effects-heading">
+        <h2 id="effects-heading">Add and order effects</h2>
+        <p>In synth mode, turn on the effects you want and use each <strong>Mix</strong> to blend the effect with its input. The sound runs through the cards from left to right, then through the FET compressor and <strong>Trim</strong>. Use the arrows on the cards to change the order. <a href="#kit">Kit Mode uses shared effects buses.</a></p>
+        <ul>
+            <li>In <strong>Chorus</strong>, choose slow <strong>I</strong>, fast <strong>II</strong> or both with <strong>I + II</strong>.</li>
+            <li>In <strong>Delay</strong>, <strong>Time</strong> uses note lengths at the DAW tempo with <strong>Sync</strong> on and milliseconds with it off. Higher <strong>Feedback</strong> makes echoes last longer. <strong>Duck</strong> turns down the echoes while the input is loud.</li>
+            <li>In <strong>Reverb</strong>, choose <strong>Wood Studio</strong> for short ambience or <strong>Dieppe Cathedral</strong> for a longer tail. Use <strong>Predelay</strong>, <strong>Low Cut</strong> and <strong>High Cut</strong> to shape the reverb.</li>
+        </ul>
+        <figure>
+            <a class="screen-link" href="../../images/effects-editor.webp" data-screenshot aria-label="Enlarge the Effects screenshot">
+                <img class="screen" src="../../images/effects-editor.webp" width="1440" height="1095" loading="lazy" decoding="async"
+                    alt="The Effects tab shows separate Chorus, Delay and Reverb cards with sliders and order controls.">
+            </a>
+            <figcaption>Here, Chorus feeds Delay, which feeds Reverb.</figcaption>
+        </figure>
+    </section>
+
+    <section id="kit" aria-labelledby="kit-heading">
+        <h2 id="kit-heading">Play or build a kit</h2>
+        <ol>
+            <li>Open <strong>Kit</strong> and switch on <strong>Kit Mode</strong>. To load a factory kit, click the kit name in the footer, which reads <strong>None</strong> until you pick one. To build a kit, select an empty pad.</li>
+            <li>Play MIDI notes 36–51 to trigger pads 1–16, starting at the bottom left. Click a pad to select it. Filled pads also sound when clicked. Enable <strong>MIDI Select</strong> to let incoming notes select pads for editing.</li>
+            <li>With a pad selected, choose <strong>Load Sound</strong> or <strong>Replace Sound</strong> in the right panel. Set <strong>Pitch</strong>, <strong>Fine Tune</strong>, <strong>Pan</strong> and <strong>Trim</strong> there. Use <strong>Sculpt</strong> and <strong>Play</strong> to edit the pad’s sound. Put open and closed hi-hats in the same <strong>Mute Group</strong> so one cuts off the other.</li>
+            <li>For reverb on a pad, open <strong>Effects</strong>, select <strong>A</strong> under <strong>FX Bus</strong> and turn on Reverb. On <strong>Kit</strong>, raise the pad’s <strong>Send A</strong>. To run Delay and Reverb in parallel, put them on separate buses and raise both sends.</li>
+            <li>Open the kit selector and choose <strong>Save Kit As…</strong> to save the whole kit. Turn <strong>Kit Mode</strong> off to return to the synth patch.</li>
+        </ol>
+        <figure>
+            <a class="screen-link" href="../../images/kit-editor.webp" data-screenshot aria-label="Enlarge the Kit screenshot">
+                <img class="screen" src="../../images/kit-editor.webp" width="1440" height="1095" loading="lazy" decoding="async"
+                    alt="The Kit tab shows sixteen pads, with tuning, pan, trim, mute group and send controls for the selected pad on the right.">
+            </a>
+            <figcaption>Bentley Rhythm Ace Circuit Kit, with the Circuit Kick selected.</figcaption>
+        </figure>
+        <p>Kit Mode uses three shared effects buses in place of each pad’s insert effects. <strong>Return</strong> sends a share of an effect’s wet signal to the kit mix. The rest feeds the next enabled effect. The last enabled effect returns its entire wet signal.</p>
+        <p>In AUv2 and VST3, choose a pad’s <strong>Output</strong> beside <strong>Mute Group</strong>. <strong>Output 1</strong> through <strong>Output 16</strong> send the dry pad sound to mono outputs before pan. Turn on <strong>Also to Main</strong> to add the panned dry sound to <strong>Main</strong>. Choosing <strong>Main</strong> clears that option. Shared kit effects, the synth and raw sample preview play through <strong>Main</strong>.</p>
+        <ul>
+            <li><strong>AUv2</strong> makes all sixteen mono outputs available. If your DAW reads only <strong>Main</strong>, dry sound assigned only to a mono output is unheard. Route the output to a mixer channel or turn on <strong>Also to Main</strong>.</li>
+            <li><strong>VST3</strong> plays the pad once through <strong>Main</strong> when its assigned mono output is inactive. The pad keeps its assignment. Enable the output and route it to a mixer channel to hear it separately.</li>
+        </ul>
+        <p>Older kits open with every pad on <strong>Main</strong>. A kit saved with an auxiliary assignment needs a reader that supports HKIT version 5. If any pad uses <strong>Also to Main</strong>, the kit needs a version 6 reader. These requirements apply on MPC as well.</p>
+    </section>
+
+    <section id="presets" aria-labelledby="presets-heading">
+        <h2 id="presets-heading">Browse, compare and save presets</h2>
+        <p>Toggle <strong>Factory</strong> and <strong>User</strong> to control which libraries appear. Use <kbd>Up</kbd> and <kbd>Down</kbd> within a column, <kbd>Right</kbd> to open a folder and <kbd>Left</kbd> to go back a column. Moving to a preset loads it. <kbd>Escape</kbd> or <strong>Close</strong> keeps the last preset you loaded.</p>
+        <p>Click a star to rate a file or click the same star again to clear it. Use the rating filter to find unrated files or files at or above a rating.</p>
+        <p>The footer arrows step through the library. An asterisk marks edits to the loaded synth preset. Choose <strong>Init</strong> to reset the active slot to the initial patch.</p>
+        <p>Use <strong>A</strong> and <strong>B</strong> at the right of the footer, beside <strong>?</strong>, to compare two versions of a patch. The first switch to B copies A. <strong>A → B</strong> replaces B with A and keeps the current slot selected. A DAW project saves the active patch and restores it into A. Save both as separate presets to keep both versions.</p>
+        <p>Use the stars after the preset arrows to rate the active slot’s original library preset. The browser shows the same rating. Click the selected star again to clear it. If the preset name has an asterisk, rating it still applies to the original and keeps your edits.</p>
+        <p>In <strong>Kit Mode</strong>, the stars on the <strong>Kit</strong> tab rate the whole kit. On the sound tabs they rate the selected pad’s source preset, including after you edit the pad. The stars are available when Harmonculus can identify the original file in the library.</p>
+        <p>Existing ratings carry over when they belong to one file. If an older version shared a rating between a sound and a kit with matching library paths, rate each item separately after updating.</p>
+        <ul>
+            <li><strong>Save Preset As...</strong> in the preset browser saves the full sound. Enter a path such as <code>Bass/Sub/Warm</code> to create folders in your library, or use <strong>Browse…</strong> to choose a location.</li>
+            <li><strong>Save Partials As…</strong> in <strong>Starter Partials…</strong> saves a reusable CSV under <code>Partials/</code>.</li>
+            <li><strong>Save Kit As…</strong> saves pad sounds, mix settings and shared effects to <code>Presets/Kits/</code> by default. To save one pad as a separate sound, select it and choose <strong>Save Preset As...</strong> in the footer’s preset browser on <strong>Sculpt</strong> or <strong>Play</strong>.</li>
+        </ul>
+        <p>Presets and DAW projects store the partials, so saved sounds play without the source file. Keep the original audio file at its saved path to use <strong>Preview</strong>.</p>
+        <h3>Find your user library</h3>
+        <ul>
+            <li><strong>macOS</strong> <code>~/Documents/Ruminant Audio Works/Harmonculus/</code></li>
+            <li><strong>Windows</strong> <code>Ruminant Audio Works\Harmonculus\</code> in Documents</li>
+            <li><strong>Linux</strong> <code>~/Ruminant Audio Works/Harmonculus/</code></li>
+        </ul>
+    </section>
+
+    <section id="troubleshooting" aria-labelledby="troubleshooting-heading">
+        <h2 id="troubleshooting-heading">Troubleshooting</h2>
+        <dl>
+            <dt>Harmonculus is missing from my DAW</dt>
+            <dd>Look under instruments. If Harmonculus is missing there, rescan plug-ins and check the DAW’s VST scan paths. To open an existing project, use the format it was saved with.</dd>
+            <dt>I can’t find Save machine file…</dt>
+            <dd>If you’ve bought a licence and your trial is still running, <a href="#trial-to-paid">deactivate the trial first</a>. On the activation screen, choose <strong>No internet? Activate offline</strong> to see <strong>Save machine file…</strong>.</dd>
+            <dt>I can see the plug-in but hear nothing</dt>
+            <dd>Check activation. Load a factory sound and check that the track receives MIDI. In Kit Mode, play notes 36–51 on pads with sounds assigned. Check Trim, track mute, monitoring and output routing.</dd>
+            <dt>My sample will not import</dt>
+            <dd>Use a mono or stereo file, 12 ms to 60 seconds long, at 8 to 384 kHz. If the analyser reports no partials, try a sustained pitched note.</dd>
+        </dl>
+        <p>If you still need help, <a href="../../#community">contact Ruminant Audio Works</a>. Include the version from <strong>About Harmonculus</strong>, your DAW, operating system, plug-in format and the steps that produce the problem.</p>
+    </section>
+</article>

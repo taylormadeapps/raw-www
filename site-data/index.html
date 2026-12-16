@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="/assets/analytics-consent.css">
+<script defer src="/assets/analytics-consent.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie Policy - TayPE by Ruminant Audio Works</title>
+<meta name="description" content="Cookie policy for the TayPE website.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/assets/img/logo-square.png">
+<link rel="canonical" href="https://www.ruminantaudioworks.com/site-data/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:           #0e0d0b;
+    --panel:        #1b1813;
+    --surface:      #26211a;
+    --text:         #f5f1e8;
+    --text-muted:   #e2d8c7;
+    --text-dim:     #a79d8b;
+    --brass:        #f0c96a;
+    --brass-hover:  #e0a84e;
+    --border:       #2a2520;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--text);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--brass);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+a:hover { color: var(--brass-hover); }
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+}
+
+.policy-content a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(14, 13, 11, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+nav .nav-brand img {
+    height: 48px;
+    width: auto;
+    margin: -8px 0;
+}
+
+nav .nav-brand span {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    color: var(--brass);
+    letter-spacing: 2px;
+}
+
+nav .nav-links a {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+nav .nav-links a:hover { color: var(--brass); }
+
+.policy-content {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 96px 2rem 4rem;
+}
+
+.policy-content h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.2rem;
+    color: var(--brass);
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.policy-content .last-updated {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+}
+
+.policy-content h2 {
+    font-size: 1.1rem;
+    color: var(--text);
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.4rem;
+}
+
+.policy-content p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.policy-content ul {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+}
+
+.policy-content li {
+    margin-bottom: 0.4rem;
+}
+
+.policy-content strong {
+    color: var(--text);
+}
+
+.cookie-control button {
+    min-height: 44px;
+    border: 1px solid var(--brass);
+    border-radius: 4px;
+    padding: 0.7rem 1rem;
+    background: transparent;
+    color: var(--brass);
+    font: inherit;
+    cursor: pointer;
+}
+
+.cookie-control button:hover,
+.cookie-control button:focus-visible {
+    background: var(--brass);
+    color: var(--bg);
+}
+
+.cookie-control-status {
+    min-height: 1.6em;
+    margin-top: 0.75rem;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-brand a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+}
+
+.footer-brand img {
+    height: 88px;
+    width: auto;
+}
+
+.footer-brand span {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.footer-links a {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.footer-links a:hover { color: var(--brass); }
+
+.footer-copy {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+}
+
+.footer-copy a {
+    color: var(--text-dim);
+    text-decoration: underline;
+    text-decoration-color: rgba(240, 201, 106, 0.45);
+    text-underline-offset: 3px;
+}
+
+.footer-copy a:hover,
+.footer-copy a:focus {
+    color: var(--brass);
+}
+
+@media (max-width: 600px) {
+    .policy-content { padding: 80px 1rem 2rem; }
+    .policy-content h1 { font-size: 0.9rem; }
+    .footer-links { flex-direction: column; gap: 0.75rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="https://taype.ruminantaudioworks.com/product/" class="nav-brand">
+        <img src="/assets/img/logo-square.png" alt="TayPE logo">
+        <span>TayPE</span>
+    </a>
+    <div class="nav-links">
+        <a href="https://taype.ruminantaudioworks.com/product/">Home</a>
+    </div>
+</nav>
+
+<main class="policy-content">
+
+<h1>Cookie Policy</h1>
+<p class="last-updated">Last updated: 2 December 2026</p>
+
+<p>
+    <!-- vv:video.policy.cookies -->Analytics cookies, affiliate tracking and optional YouTube players each follow the choices described below.<!-- /vv -->
+</p>
+
+<h2 id="analytics">Analytics cookies</h2>
+<p>
+    If you choose <strong>Allow cookies</strong>, we load Google Analytics to
+    measure visits and how people use the site. The <code>_ga</code> cookie
+    distinguishes browsers and <code>_ga_R8KS5HWHXP</code> keeps track of
+    sessions. These cookies are set for up to 180 days.
+</p>
+<p>
+    If you follow an emailed download link and allow analytics, generic campaign
+    tags tell us which product and link brought you back. These tags contain no
+    email address or recipient identifier.
+</p>
+<p>
+    The <code>taype_analytics</code> cookie remembers your choice in this
+    browser for 180 days. You can change it below. Choosing
+    <strong>Decline cookies</strong> stops collection and removes the site's
+    Google Analytics cookies from this browser. The site works with either choice.
+</p>
+<div data-analytics-settings></div>
+
+<h2 id="mpc-analytics">RAW MPC catalogue analytics</h2>
+<p>
+    If you choose <strong>Allow analytics</strong> on
+    <a href="https://mpc.ruminantaudioworks.com/">mpc.ruminantaudioworks.com</a>,
+    Google Analytics measures page visits and ZIP download clicks. Analytics
+    cookies use the <code>raw_mpc</code> prefix and last up to 90 days.
+</p>
+<p>
+    Your browser remembers your choice until you change it or clear its site
+    storage. To withdraw consent, open <strong>Analytics preferences</strong>
+    in the catalogue footer and select <strong>Turn off analytics</strong>.
+    This stops collection and clears the catalogue’s analytics cookies.
+</p>
+
+<h2 id="affiliate-tracking">Affiliate tracking</h2>
+<p>
+    <!-- vv:video.policy.affiliate -->If you arrive through an affiliate link, we offer you a choice about referral tracking. Lemon Squeezy’s affiliate script is not loaded unless you choose Allow referral tracking or this browser already has the affiliate cookie from an earlier choice.<!-- /vv -->
+</p>
+<p>
+    Affiliate links contain a short referral code. If you allow tracking,
+    the page loads Lemon Squeezy's affiliate script. The script sends Lemon
+    Squeezy the referral code, the page URL, the referring page, and a
+    device-derived browser identifier. Lemon Squeezy returns a click
+    identifier and stores it in a cookie named <strong>ls_aff_ref</strong>.
+</p>
+<p>
+    The cookie lasts for 90 days. Its only purpose on this site is to connect
+    a later TayPE purchase with the person who referred you. That person
+    receives 20% commission; your price does not change.
+</p>
+<p>
+    If you choose <strong>Continue without tracking</strong>, the referral
+    code is removed from the address, the Lemon Squeezy script is not loaded,
+    and no affiliate cookie is created.
+</p>
+
+<h2 id="harmonculus-affiliate-tracking">Harmonculus affiliate tracking</h2>
+<p>
+    Harmonculus affiliate links end in a short referral code, for example
+    <strong>?ref=name</strong>. On the Harmonculus page here or on the
+    Harmonculus page at mpc.ruminantaudioworks.com, we ask whether you want
+    to allow referral tracking. No third-party script is loaded.
+</p>
+<p>
+    If you choose <strong>Allow referral tracking</strong>, we store the
+    referral code in a cookie named <strong>raw_hm_ref</strong> on
+    ruminantaudioworks.com, so both Harmonculus pages can read it. The cookie
+    lasts for 90 days. While it is present, the Buy links on those pages send
+    the code to Moonbase, our store, which records it with your order so the
+    person who referred you can be paid commission. Your price does not
+    change. If you later follow another Harmonculus affiliate link, its code
+    replaces the stored one.
+</p>
+<p>
+    If you choose <strong>Continue without tracking</strong>, the referral
+    code is removed from the address and no cookie is created.
+</p>
+
+<h2><!-- vv:video.policy.heading -->Optional YouTube players<!-- /vv --></h2>
+<p><!-- vv:video.policy.body -->Tape Sessions, Made in Taype and the Vintage Vocoder introduction use YouTube’s privacy-enhanced player. We load each player and connect to YouTube only when you choose to load it. Google then receives connection and playback information and may use cookies or browser storage. Reloading the page restores the unloaded preview. Watch on YouTube opens YouTube directly, where Google’s privacy policy applies.<!-- /vv --></p>
+
+<h2>Local browser storage</h2>
+<p>
+    The site may store your language preference in your browser using
+    local storage. That is not a cookie, and it is not sent to us. It only
+    helps the site remember which language you picked.
+</p>
+<p>
+    You can clear it at any time from your browser's site data settings.
+</p>
+
+<h2>Change your affiliate choice</h2>
+<div class="cookie-control">
+    <p>
+        You can remove the TayPE and Harmonculus affiliate cookies from this
+        browser here. This stops this site from using an existing referral on
+        future visits. To request erasure of a referral record already held by
+        Lemon Squeezy or Moonbase on our behalf, email us at the address below.
+    </p>
+    <button id="remove-affiliate-cookie" type="button">Remove affiliate tracking cookies</button>
+    <p id="remove-affiliate-cookie-status" class="cookie-control-status" role="status" aria-live="polite"></p>
+</div>
+
+<h2>If this changes</h2>
+<p>
+    If we add any other cookies or similar tracking technology, we will
+    update this page first and ask properly where consent is required.
+</p>
+
+<h2>Contact</h2>
+<p>
+    Ruminant Audio Works Ltd (Company No. 16978494)<br>
+    <a href="/#company-details">Registered Office</a><br>
+    <a href="mailto:privacy@ruminantaudioworks.com">privacy@ruminantaudioworks.com</a>
+</p>
+
+</main>
+
+<footer>
+    <div class="footer-brand">
+        <a href="/" aria-label="Ruminant Audio Works about page">
+            <img src="/assets/img/raw-logo.png" alt="">
+            <span>Ruminant Audio Works</span>
+        </a>
+    </div>
+    <div class="footer-links">
+        <a href="https://taype.ruminantaudioworks.com/product/">Home</a>
+        <a href="https://ruminant-audio-works.gitbook.io/taype/en-gb/" target="_blank">Docs</a>
+        <a href="https://www.reddit.com/r/taype/" target="_blank">Community</a>
+        <a href="https://ruminantaudioworks.lemonsqueezy.com/affiliates" target="_blank" rel="noopener noreferrer">Affiliates</a>
+        <a href="https://taype.ruminantaudioworks.com/terms/">T&amp;Cs</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/site-data/">Cookie Policy</a>
+    </div>
+    <p class="footer-copy">
+        &copy; 2026 <a href="/">Ruminant Audio Works</a> Ltd. Company No. 16978494. Registered in England and Wales.
+    </p>
+</footer>
+
+<script>
+const removeAffiliateCookie = document.getElementById("remove-affiliate-cookie");
+const removeAffiliateCookieStatus = document.getElementById("remove-affiliate-cookie-status");
+
+removeAffiliateCookie.addEventListener("click", () => {
+    const hostname = window.location.hostname;
+    const registrableDomain = hostname.split(".").slice(-2).join(".");
+    const domains = new Set([
+        hostname,
+        `.${hostname}`,
+        registrableDomain,
+        `.${registrableDomain}`,
+    ]);
+
+    ["ls_aff_ref", "raw_hm_ref"].forEach((cookieName) => {
+        document.cookie = `${cookieName}=; Max-Age=0; path=/`;
+        domains.forEach((domain) => {
+            document.cookie = `${cookieName}=; Max-Age=0; path=/; domain=${domain}`;
+        });
+    });
+
+    removeAffiliateCookieStatus.textContent =
+        "The affiliate tracking cookies have been removed from this browser.";
+});
+</script>
+
+</body>
+</html>
