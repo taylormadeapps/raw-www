@@ -38,10 +38,12 @@
 }
 
 .raw-community-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.25rem 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+    justify-items: center;
+    max-width: 24rem;
+    margin-inline: auto;
+    gap: 0.25rem 1rem;
 }
 
 .raw-community-links a {

@@ -12,6 +12,7 @@ SITE = "https://www.ruminantaudioworks.com/"
 # The apex owns the Cloudflare invite rule. GitHub Pages serves the old www URL.
 DISCORD = "https://ruminantaudioworks.com/discord"
 DISCORD_PAGE = ROOT / "discord/index.html"
+BLUESKY = "https://bsky.app/profile/ruminantaudioworks.bsky.social"
 CSS_URL = re.compile(r"""url\(\s*['"]?([^'")]+)""")
 refs = []
 anchors = {}
@@ -57,6 +58,9 @@ def main():
     for page in ("index.html", "harmonculus/index.html", "vintage-vocoder/index.html", "discord/index.html"):
         if (ROOT / page, DISCORD) not in refs:
             errors.append((page, f"missing Discord link to {DISCORD}"))
+    for page in ("index.html", "harmonculus/index.html", "vintage-vocoder/index.html"):
+        if refs.count((ROOT / page, BLUESKY)) != 1:
+            errors.append((page, f"expected one Bluesky link to {BLUESKY}"))
     for source, url in refs:
         dest = urlsplit(urljoin(SITE + source.relative_to(ROOT).as_posix(), url))
         if dest.hostname != urlsplit(SITE).hostname:
