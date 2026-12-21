@@ -49,6 +49,7 @@
         <li><a href="#factory-partials">Factory partials</a></li>
         <li><a href="#activation">Activation</a></li>
         <li><a href="#app">Standalone app</a></li>
+        <li><a href="#keyboard">On-screen piano</a></li>
         <li><a href="#first-sound">First sound</a></li>
         <li><a href="#sculpt">Sculpt</a></li>
         <li><a href="#starter-partials">Starter and user partials</a></li>
@@ -57,6 +58,8 @@
         <li><a href="#effects">Effects</a></li>
         <li><a href="#kit">Kit</a></li>
         <li><a href="#presets">Presets and saving</a></li>
+        <li><a href="#harmonculette">Harmonculette mode</a></li>
+        <li><a href="#fm1-library">FM-1 Library over USB</a></li>
         <li><a href="#troubleshooting">Troubleshooting</a></li>
     </ul>
 </nav>
@@ -120,8 +123,8 @@
 
     <section id="app" aria-labelledby="app-heading">
         <h2 id="app-heading">Play without a DAW</h2>
-        <p>The Harmonculus app plays the instrument through your audio interface and MIDI keyboard. It uses the same activation as the plug-ins. Open it from Applications on macOS, the Start menu on Windows, or Sound &amp; Video, or Multimedia, in your Linux applications menu.</p>
-        <p>The bar above the instrument holds <strong>Tempo</strong> and <strong>Audio/MIDI Settings</strong>. Tempo Lock, the arpeggiator and tempo-synced effects follow <strong>Tempo</strong>, from 20 to 300 BPM. <strong>Audio/MIDI Settings</strong> chooses the audio output, sample rate, buffer size and MIDI inputs. Every MIDI input starts enabled the first time you open the app.</p>
+        <p>Open Harmonculus from Applications on macOS, the Start menu on Windows, or Sound &amp; Video or Multimedia on Linux. The app uses the same activation as the plug-ins. You can play it with a MIDI keyboard, the on-screen piano or your computer keyboard.</p>
+        <p>Open <strong>Settings</strong> above the instrument to choose the audio output, sample rate, buffer size and MIDI inputs. All MIDI inputs are enabled the first time you open the app. <strong>Tempo</strong> starts at 120 BPM and runs from 20 to 300 BPM. Tempo Lock, the arpeggiator and tempo-synced effects follow it.</p>
         <dl>
             <dt>macOS</dt>
             <dd>Plays through Core Audio.</dd>
@@ -130,11 +133,21 @@
             <dt>Linux</dt>
             <dd>Plays through ALSA, or through JACK while a JACK server runs.</dd>
         </dl>
-        <p>The app remembers the sound, tempo, audio and MIDI settings and window position when you quit. If it cannot save or read them, it tells you.</p>
+        <p>The app saves the active sound, tempo, settings and window position when you quit. If it cannot verify the original preset on reopening, it marks the restored sound as edited. If the app warns that it cannot read the session, it leaves the settings file untouched. Save any new work as a preset before quitting.</p>
+        <h3 id="keyboard">Play the on-screen piano</h3>
+        <p>Click the piano beside <strong>?</strong> in the footer. Click or drag across the keys to play. Where you strike a key sets the velocity. The piano also lights up notes from your MIDI inputs.</p>
+        <p>Switch on <strong>Computer keys</strong> and press <kbd>A</kbd>, <kbd>D</kbd> and <kbd>G</kbd> to play C, E and G. The piano shows the key assignments.</p>
+        <ul>
+            <li><kbd>A S D F G H J K</kbd> play the white keys from C to the next C. <kbd>W E T Y U</kbd> play the black keys.</li>
+            <li><kbd>Z</kbd> moves down an octave and <kbd>X</kbd> moves up. You start at C4 (MIDI 60). Press <kbd>Z</kbd> twice to reach the first kit pad at C2 (MIDI 36).</li>
+            <li>Set <strong>Velocity</strong> for notes played on the computer keyboard.</li>
+        </ul>
+        <p>Close the piano or switch off <strong>Computer keys</strong> to stop playing notes as you type. Text fields, dialogues and shortcuts keep their usual keys. Computer keys start off each time you launch the app.</p>
     </section>
 
     <section id="first-sound" aria-labelledby="first-sound-heading">
         <h2 id="first-sound-heading">Play your first sound</h2>
+        <p>When you first open the app or add a new plug-in instance, you’ll hear <strong>Default</strong>, a playable copy of <strong>Driven Double Saw Bass</strong>. Reopening a DAW project or a saved app session brings back the sound you were using.</p>
         <ol>
             <li>Click the preset name in the footer. Open <strong>Factory → Analogue Dreams → Bass &amp; Plucks</strong> and select <strong>Beating Mallet</strong>.</li>
             <li>Play a MIDI clip on the instrument track or play your keyboard. For live input, arm or monitor the track as your DAW requires.</li>
@@ -310,8 +323,8 @@
         <h2 id="presets-heading">Browse, compare and save presets</h2>
         <p>Toggle <strong>Factory</strong> and <strong>User</strong> to control which libraries appear. Use <kbd>Up</kbd> and <kbd>Down</kbd> within a column, <kbd>Right</kbd> to open a folder and <kbd>Left</kbd> to go back a column. Moving to a preset loads it. <kbd>Escape</kbd> or <strong>Close</strong> keeps the last preset you loaded.</p>
         <p>Click a star to rate a file or click the same star again to clear it. Use the rating filter to find unrated files or files at or above a rating.</p>
-        <p>The footer arrows step through the library. An asterisk marks edits to the loaded synth preset. Choose <strong>Init</strong> to reset the active slot to the initial patch.</p>
-        <p>Use <strong>A</strong> and <strong>B</strong> at the right of the footer, beside <strong>?</strong>, to compare two versions of a patch. The first switch to B copies A. <strong>A → B</strong> replaces B with A and keeps the current slot selected. A DAW project saves the active patch and restores it into A. Save both as separate presets to keep both versions.</p>
+        <p>The footer arrows step through the library. An asterisk marks edits to the loaded synth preset. Choose <strong>Init</strong> to reset the active slot to <strong>Default</strong>. If you select <strong>Driven Double Saw Bass</strong> from the factory bank you hear the same sound under its factory name.</p>
+        <p>Use <strong>A</strong> and <strong>B</strong> at the right of the footer to compare two versions of a patch. The first switch to B copies A. <strong>A → B</strong> replaces B with A and keeps the current slot selected. Save both as separate presets to keep both versions when you reopen a project.</p>
         <p>Use the stars after the preset arrows to rate the active slot’s original library preset. The browser shows the same rating. Click the selected star again to clear it. If the preset name has an asterisk, rating it still applies to the original and keeps your edits.</p>
         <p>In <strong>Kit Mode</strong>, the stars on the <strong>Kit</strong> tab rate the whole kit. On the sound tabs they rate the selected pad’s source preset, including after you edit the pad. The stars are available when Harmonculus can identify the original file in the library.</p>
         <p>Existing ratings carry over when they belong to one file. If an older version shared a rating between a sound and a kit with matching library paths, rate each item separately after updating.</p>
@@ -321,12 +334,59 @@
             <li><strong>Save Kit As…</strong> saves pad sounds, mix settings and shared effects to <code>Presets/Kits/</code> by default. To save one pad as a separate sound, select it and choose <strong>Save Preset As...</strong> in the footer’s preset browser on <strong>Sculpt</strong> or <strong>Play</strong>.</li>
         </ul>
         <p>Presets and DAW projects store the partials, so saved sounds play without the source file. Keep the original audio file at its saved path to use <strong>Preview</strong>.</p>
-        <h3>Find your user library</h3>
+        <h3 id="project-recall">Reopen a DAW project</h3>
+        <p>Your DAW saves the active patch. It reopens in A with its name and edits, even if the original preset file is offline. An asterisk still marks your edits. Update the plug-in on any other computer you use to open these projects. Older plug-ins cannot recall patches saved with preset names or an edited <strong>Default</strong>.</p>
+        <p>Older projects still play their saved sounds. If the plug-in didn’t store the preset name, there’s no reliable way to recover it. To keep your edits, use <strong>Save Preset As…</strong> to name the sound, then save the project. If you haven’t edited the sound, you can select the original preset again and save the project.</p>
+        <h3 id="user-library">Find your user library</h3>
         <ul>
             <li><strong>macOS</strong> <code>~/Documents/Ruminant Audio Works/Harmonculus/</code></li>
             <li><strong>Windows</strong> <code>Ruminant Audio Works\Harmonculus\</code> in Documents</li>
             <li><strong>Linux</strong> <code>~/Ruminant Audio Works/Harmonculus/</code></li>
         </ul>
+    </section>
+
+    <section id="harmonculette" aria-labelledby="harmonculette-heading">
+        <h2 id="harmonculette-heading">Hear a sound in Harmonculette mode</h2>
+        <p>In the standalone app, open <strong>Settings</strong> and tick <strong>Enable Harmonculette</strong> below the MIDI inputs. This adds two mode buttons and <strong>Library</strong> above the instrument. The option starts off and the app remembers your choice. You can try the FM-1 sound with the instrument unplugged.</p>
+        <ol>
+            <li>Choose a preset in the footer and play a few notes in <strong>Harmonculus</strong>.</li>
+            <li>Switch to <strong>Harmonculette</strong> and play the same notes again. Switching releases held notes. Both modes use the same patch, A/B slots and edits. Nothing is sent to the FM-1.</li>
+            <li>To draw or nudge partials, reset the sample or import a new one, switch back to <strong>Harmonculus</strong>. Your Sculpt undo history stays with the sound. Switch to <strong>Harmonculette</strong> again to hear your changes.</li>
+        </ol>
+        <p>The FM-1 plays up to 32 partials and four paraphonic voices. The notes share a filter and amplifier. You can also choose Mono or Legato. In <strong>Sculpt</strong> you can inspect the partials, choose <strong>Starter Partials…</strong>, tune the root and set playback and loop ranges.</p>
+        <p><strong>Effects</strong> keeps Chorus and Delay. A 750 ms delay plays at the FM-1 limit of 500 ms and returns to 750 ms when you switch back. If you set it to 300 ms in the preview, both modes use 300 ms.</p>
+        <p>The FM-1 uses fixed low-pass compensation. Unison, MPE, the FET compressor, Reverb and delay ducking are unavailable in this mode. Switching back restores their settings. If you were playing a kit, Harmonculette plays the single synth sound. Choose <strong>Harmonculus</strong> to return to the kit.</p>
+        <h3>Reshape a sound from the FM-1</h3>
+        <p>Choose <strong>Harmonculus</strong> and click the preset name in the footer. Under <strong>Harmonculette</strong>, choose <strong>Local</strong> for a copy on your computer or <strong>Connected FM-1</strong> for the instrument’s Factory and User banks. Load a sound and edit it in <a href="#sculpt">Sculpt</a>. You can work with the partials stored on the FM-1. Any partials and level detail lost in the original conversion are gone.</p>
+        <p><strong>Save Preset As…</strong> in the footer and <strong>Save Preset…</strong> in the Library save the full editable sound on your computer in either mode. The FM-1 keeps its original sound until you send a replacement.</p>
+    </section>
+
+    <section id="fm1-library" aria-labelledby="fm1-library-heading">
+        <h2 id="fm1-library-heading">Manage FM-1 sounds over USB</h2>
+        <p>With <a href="#harmonculette">Harmonculette enabled</a>, connect the FM-1 by USB. Open <strong>Library</strong> in either mode. The USB indicator turns green when the FM-1 answers. Click <strong>Refresh</strong> to read the instrument again.</p>
+        <dl>
+            <dt>In editor</dt>
+            <dd>The name, A/B slot and save status identify the sound you’re editing. Turn off Kit Mode to send that sound.</dd>
+            <dt>Computer, on the left</dt>
+            <dd>Choose <strong>Harmonculus</strong> for desktop presets or <strong>Harmonculette</strong> for local FM-1 sounds. Both have User and Factory tabs. Browse the Harmonculus factory sounds by category. Double-click a sound to load it in the desktop editor.</dd>
+            <dt>FM-1, on the right</dt>
+            <dd>The green dot marks the sound playing on the instrument. Double-click a sound here to switch the FM-1 to it. To hear it on the computer instead, click once and choose <strong>Load in editor</strong>.</dd>
+        </dl>
+        <p>Shift-click to select a range. Use Command-click on Mac or Ctrl-click on Windows and Linux to pick individual sounds. <strong>Select all</strong> selects the visible FM-1 bank.</p>
+        <h3>Send sounds to the FM-1</h3>
+        <p>Click <strong>Send to FM-1…</strong> beside the current sound to send it with your latest edits. To send saved presets, select them on the computer side and click <strong>Send selected… →</strong>. Review the names and space needed. The app takes the names from the presets. Confirm <strong>Replace</strong> to overwrite an existing user sound.</p>
+        <p>Sending leaves the desktop save status unchanged. Sending one sound selects it on firmware 003 or later. Sending several leaves the selection unchanged. Save any edits to the previous sound on the FM-1 first if you want to keep them. If the FM-1 asks <strong>Save edits?</strong>, it means edits to that previous sound. The new sound is already saved.</p>
+        <h3>Copy sounds to the computer</h3>
+        <p>Choose sounds on the FM-1 side and click <strong>← Copy</strong>, or click <strong>← Sync All</strong> to copy all available factory and user sounds to the computer. Both actions leave the FM-1 intact. Find the copies under <strong>Computer → Harmonculette</strong>.</p>
+        <p>On disk, look in <code>Harmonculette/FM-1/Factory</code> and <code>Harmonculette/FM-1/User</code> inside your <a href="#user-library">user library</a>. Keep each <code>.hmpreset</code> with its <code>.hmdevice</code> file to send the original hardware data back.</p>
+        <h3>Make room on the FM-1</h3>
+        <p>Select sounds on the right, click <strong>Remove…</strong> and confirm the names. The app checks the local copies before deleting sounds from the instrument. A user sound takes 4 KiB plus space for any new partials. Variations share identical partials, so you only free that space when you remove the last sound that uses them.</p>
+        <p>To put a factory sound back, select it under <strong>Computer → Harmonculette → Factory</strong> and choose <strong>Restore to Factory →</strong>. To make your own variation, load it in the editor and send it as a user sound.</p>
+        <p>The progress bar shows the current sound and count. <strong>Stop</strong> lets the current operation finish and keeps the changes already made. If USB disconnects, reconnect and click <strong>Refresh</strong> before retrying.</p>
+        <h3>Check the firmware</h3>
+        <p>Hover over the USB indicator to see your firmware. Firmware 001 reports how many user sounds you have. Transferring them needs 002 or later. Selecting a user sound on the instrument from the Library needs 003 or later.</p>
+        <p>Factory removal and restoration need 004. Recent 004 builds also let you select factory sounds and remove the playing preset. The FM-1 keeps a removed playing sound in memory as <strong>Unsaved</strong>. Use <strong>Save As</strong> on the instrument to keep it.</p>
+        <p>On firmware 004 build <code>B424C217</code> you can play during transfers. The sound may briefly cut out while the FM-1 erases flash memory. If it stays busy, check its screen for an open preset browser or an unfinished save or recall.</p>
     </section>
 
     <section id="troubleshooting" aria-labelledby="troubleshooting-heading">

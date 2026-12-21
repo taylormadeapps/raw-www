@@ -1,6 +1,11 @@
 {
-  "currentVersion": "0.8.0",
+  "currentVersion": "0.9.0",
   "releases": [
+    {
+      "version": "0.9.0",
+      "published": "2026-12-21",
+      "notesHtml": "<p>Harmonculus 0.9.0 introduces a playable keyboard and optional Harmonculette mode in the standalone app. Audition FM-1 sounds, transfer presets over USB and manage device storage with firmware 004. New instances and Init now use Default. Plug-ins preserve preset names and edits across DAW sessions.</p>"
+    },
     {
       "version": "0.8.0",
       "published": "2026-12-11",
