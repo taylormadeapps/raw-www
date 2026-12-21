@@ -191,6 +191,15 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.85rem); letter-spacing: -0.025em; }
 
 .instrument-columns .instrument-intro { max-width: none; margin-bottom: 0; }
 
+.fm1-library {
+    align-items: center;
+    margin-bottom: 0;
+    border-top: 1px solid var(--line);
+    padding-block: clamp(2.75rem, 6vw, 5.25rem);
+}
+.fm1-library .instrument-intro { max-width: 49ch; }
+.fm1-library .instrument-intro a { color: var(--gold); text-underline-offset: 0.2em; }
+
 .faceplate-grid {
     display: grid;
     grid-template-columns: repeat(9, minmax(0, 1fr));
@@ -313,7 +322,7 @@ html.screenshot-viewer-open { overflow: hidden; }
     text-align: start;
 }
 
-.vault-browser .screen-link span, .kit-figure .screen-link span {
+.vault-browser .screen-link span, .kit-figure .screen-link span, .fm1-library .screen-link span {
     display: block;
     margin-top: 0.4rem;
     font-size: 0.875rem;
