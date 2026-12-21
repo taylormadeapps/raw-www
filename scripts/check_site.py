@@ -3,12 +3,17 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
+from xml.etree import ElementTree
 import re
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.ruminantaudioworks.com/"
+SEARCH_PATHS = (
+    "", "harmonculus/", "harmonculus/releases/", "harmonculus/guides/desktop/",
+    "harmonculus/guides/mpc/", "vintage-vocoder/",
+)
 # The apex owns the Cloudflare invite rule. GitHub Pages serves the old www URL.
 DISCORD = "https://ruminantaudioworks.com/discord"
 DISCORD_PAGE = ROOT / "discord/index.html"
@@ -23,10 +28,19 @@ class Resources(HTMLParser):
         super().__init__()
         self.source = source
         self.refresh = []
+        self.canonicals = []
+        self.noindex = False
 
     def handle_starttag(self, tag, attrs):
+        if tag == "link":
+            link = dict(attrs)
+            if "canonical" in (link.get("rel") or "").lower().split():
+                self.canonicals.append(link.get("href"))
         if tag == "meta":
             meta = dict(attrs)
+            if (meta.get("name") or "").lower() in ("robots", "googlebot"):
+                directives = re.split(r"[,\s]+", (meta.get("content") or "").lower())
+                self.noindex |= "noindex" in directives or "none" in directives
             if meta.get("http-equiv", "").lower() == "refresh":
                 self.refresh.append(meta.get("content"))
         for key, value in attrs:
@@ -40,10 +54,35 @@ class Resources(HTMLParser):
                 anchors[self.source].add(value)
 
 
+def check_search_files(errors):
+    try:
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8").splitlines()
+        if robots != ["User-agent: *", "Disallow:", f"Sitemap: {SITE}sitemap.xml"]:
+            errors.append(("robots.txt", "allow crawling and advertise the RAW sitemap"))
+    except OSError as exc:
+        errors.append(("robots.txt", str(exc)))
+    try:
+        root = ElementTree.parse(ROOT / "sitemap.xml").getroot()
+    except (OSError, ElementTree.ParseError) as exc:
+        errors.append(("sitemap.xml", str(exc)))
+        return
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    locations = [entry.findtext(ns + "loc") for entry in root]
+    if (root.tag != ns + "urlset"
+            or any(entry.tag != ns + "url" or len(entry.findall(ns + "loc")) != 1 for entry in root)
+            or len(locations) != len(SEARCH_PATHS)
+            or set(locations) != {SITE + path for path in SEARCH_PATHS}):
+        errors.append(("sitemap.xml", "expected each RAW search URL exactly once"))
+    for path in SEARCH_PATHS:
+        if not (ROOT / path / "index.html").is_file():
+            errors.append(("sitemap.xml", f"missing page for {SITE}{path}"))
+
+
 def main():
     for renderer in ("company_products", "community", "harmonculus", "vintage_vocoder"):
         subprocess.run([sys.executable, "-B", ROOT / f"scripts/render_{renderer}.py", "--check"], check=True)
     errors = []
+    check_search_files(errors)
     for source in ROOT.rglob("*"):
         if source.suffix not in (".css", ".html") or "templates" in source.parts or ".template." in source.name:
             continue
@@ -52,6 +91,13 @@ def main():
             anchors[source] = set()
             page = Resources(source)
             page.feed(body)
+            if source.name == "index.html":
+                path = source.relative_to(ROOT).as_posix().removesuffix("index.html")
+                if path in SEARCH_PATHS:
+                    if page.noindex or page.canonicals != [SITE + path]:
+                        errors.append((path + "index.html", f"expected indexable page canonicalising to {SITE}{path}"))
+                elif not page.noindex:
+                    errors.append((path + "index.html", "indexable page missing from SEARCH_PATHS"))
             if source == DISCORD_PAGE and page.refresh != [f"0; url={DISCORD}"]:
                 errors.append((source.relative_to(ROOT), "Discord redirect must use the apex URL"))
         refs.extend((source, url) for url in CSS_URL.findall(body))
