@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="/assets/product-sections.css">
     <link rel="stylesheet" href="/assets/community.css">
+    <link rel="stylesheet" href="/assets/checkout.css">
+    <script defer src="/assets/checkout.js"></script>
     <script defer src="/assets/analytics-consent.js"></script>
     <script defer src="https://raw-download-links.edgeware.workers.dev/form.js"></script>
     <script defer src="vault.js"></script>
@@ -381,9 +383,16 @@
                     </div>
                     <div id="buy" class="release-option">
                         <h3>Buy</h3>
-                        <p>The launch price is a one-off payment of €24. The standard price will be €49. <a href="eula/">Read the licence terms</a></p>
+                        <p><span id="purchase-price" role="status" data-checkout-price data-price="One-off payment of {price}." data-launch="The launch price is a one-off payment of {price}. The standard price will be {standard}." data-unavailable="Live prices are unavailable. Check the price at checkout.">One-off payment. Choose a currency to see the price at checkout.</span> <a href="eula/">Read the licence terms</a></p>
                         <p>One Harmonculus licence covers macOS, Windows, Linux and supported standalone Akai MPCs. <a href="#activation">How desktop activation works</a></p>
-                        <a class="primary-link" href="https://ruminantaudioworks.moonbase.sh/buy/harmonculus?currency=EUR">Buy Now</a>
+                        <div class="checkout-actions" data-buy="Buy for {price}">
+                            <div class="checkout-currencies" role="radiogroup" aria-label="Payment currency" hidden>
+                                <label><input type="radio" name="currency" value="EUR" checked> EUR</label>
+                                <label><input type="radio" name="currency" value="USD"> USD</label>
+                            </div>
+                            <a class="primary-link" aria-describedby="purchase-price" href="https://ruminantaudioworks.moonbase.sh/buy/harmonculus?currency=EUR">View EUR price</a>
+                            <a class="primary-link" aria-describedby="purchase-price" href="https://ruminantaudioworks.moonbase.sh/buy/harmonculus?currency=USD">View USD price</a>
+                        </div>
                         <p class="release-small-print"><small>Payment processing and licensing services provided by <a href="https://moonbase.sh/">Moonbase.sh</a>. Ruminant Audio Works store accounts are for people aged 16 or over.</small></p>
                     </div>
                 </div>

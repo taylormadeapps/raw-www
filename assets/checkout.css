@@ -1,0 +1,35 @@
+.checkout-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+
+.checkout-actions [hidden] { display: none; }
+
+.checkout-currencies {
+    display: inline-flex;
+    gap: 0.85rem;
+}
+
+.checkout-currencies label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.checkout-currencies input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--gold, var(--accent));
+    cursor: inherit;
+}
+
+.checkout-currencies input:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 0.2rem;
+}
