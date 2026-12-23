@@ -6,6 +6,11 @@
 
     const group = document.querySelector('.checkout-currencies');
     if (!group) return;
+    // Regional discounts can also be flat amounts. Only these offers use launch copy.
+    const launchNames = {
+        harmonculus: 'Early Access (future standard price)',
+        laforge: 'Launch price',
+    };
     const offers = Array.from(document.querySelectorAll('.checkout-actions'), actions => {
         const scope = actions.closest('[data-checkout-product]') || document;
         const description = scope.querySelector('[data-checkout-price]');
@@ -69,7 +74,9 @@
         });
         const price = format.format(amount);
         const standard = variation.originalPrice?.[currency];
-        const launch = variation.hasDiscount && Number.isFinite(standard) && standard > amount;
+        const launch = variation.hasDiscount && Number.isFinite(standard) && standard > amount
+            && variation.discount?.type === 'FlatAmountOffDiscount'
+            && Object.hasOwn(launchNames, productId) && variation.discount.name === launchNames[productId];
         const copy = launch ? description.dataset.launch.replace('{standard}', format.format(standard))
                             : description.dataset.price;
         description.textContent = copy.replace('{price}', price);
