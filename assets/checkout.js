@@ -4,22 +4,55 @@
 (() => {
     if (typeof siteIsNavigating !== 'undefined' && siteIsNavigating) return;
 
-    const actions = document.querySelector('.checkout-actions');
-    const description = document.querySelector('[data-checkout-price]');
-    const group = actions.querySelector('.checkout-currencies');
-    const links = Array.from(actions.querySelectorAll('a'), link => ({
-        link, currency: new URL(link.href).searchParams.get('currency'), label: link.textContent,
-    }));
-    const checkout = new URL(links[0].link.href);
-    const productId = checkout.pathname.split('/').pop();
+    const group = document.querySelector('.checkout-currencies');
+    if (!group) return;
+    const offers = Array.from(document.querySelectorAll('.checkout-actions'), actions => {
+        const scope = actions.closest('[data-checkout-product]') || document;
+        const description = scope.querySelector('[data-checkout-price]');
+        const links = Array.from(actions.querySelectorAll('a'), link => ({
+            link, currency: new URL(link.href).searchParams.get('currency'), label: link.textContent,
+        }));
+        const checkout = new URL(links[0].link.href);
+        return { actions, description, links, checkout, initial: description.textContent,
+                 productId: checkout.pathname.split('/').pop() };
+    });
+    if (!offers.length) return;
+    // The product page identifies structured offers by SKU, regardless of card order.
+    const schema = document.querySelector('script[data-checkout-schema]');
     const choices = Array.from(group.querySelectorAll('input'));
-    const initial = description.textContent;
     let chosen = false;
-    let variation;
+    let products = [];
     let loading = true;
 
     function render() {
         const currency = choices.find(input => input.checked).value;
+        for (const offer of offers) renderOffer(offer, currency);
+        if (schema) {
+            try {
+                const data = JSON.parse(schema.textContent);
+                for (const offer of data.offers) {
+                    const amount = variationFor(offer.sku)?.price?.[currency];
+                    if (Number.isFinite(amount) && amount >= 0) {
+                        offer.price = amount;
+                        offer.priceCurrency = currency;
+                    } else {
+                        delete offer.price;
+                        delete offer.priceCurrency;
+                    }
+                }
+                schema.textContent = JSON.stringify(data);
+            } catch (error) {
+                console.warn('Could not update checkout metadata', error);
+            }
+        }
+    }
+
+    function variationFor(productId) {
+        return products.find(item => item?.id === productId)?.defaultVariation;
+    }
+
+    function renderOffer({ actions, description, links, initial, productId }, currency) {
+        const variation = variationFor(productId);
         // Referral consent can update either link at any point. Keep its URL intact.
         for (const item of links) item.link.hidden = item.currency !== currency;
         const { link: buy, label } = links.find(item => !item.link.hidden);
@@ -50,29 +83,34 @@
     });
     group.hidden = false;
 
+    // Ignore a stale response if the browser restores a cached page mid-request.
+    let requestId = 0;
     async function loadPrices() {
-        variation = undefined;
+        const request = ++requestId;
+        products = [];
         loading = true;
         render();
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 8000);
         try {
-            const response = await fetch(new URL('/api/customer/storefront', checkout), {
+            const response = await fetch(new URL('/api/customer/storefront', offers[0].checkout), {
                 credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', signal: controller.signal,
             });
             if (!response.ok) throw new Error('Storefront HTTP ' + response.status);
             const store = await response.json();
-            const product = store.products.find(item => item.id === productId);
-            if (!product?.defaultVariation?.price) throw new Error('Missing price for ' + productId);
-            variation = product.defaultVariation;
+            if (request !== requestId) return;
+            if (!Array.isArray(store.products)) throw new Error('Missing storefront products');
+            products = store.products;
             const suggested = choices.find(input => input.value === store.suggestedCurrency);
             if (suggested && !chosen && !group.matches(':focus-within')) suggested.checked = true;
         } catch (error) {
             console.warn('Moonbase prices unavailable', error);
         } finally {
             clearTimeout(timer);
-            loading = false;
-            render();
+            if (request === requestId) {
+                loading = false;
+                render();
+            }
         }
     }
 

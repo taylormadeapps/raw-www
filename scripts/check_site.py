@@ -102,6 +102,9 @@ def main():
             if source == DISCORD_PAGE and page.refresh != [f"0; url={DISCORD}"]:
                 errors.append((source.relative_to(ROOT), "Discord redirect must use the apex URL"))
         refs.extend((source, url) for url in CSS_URL.findall(body))
+    for policy in ("privacy/index.html", "site-data/index.html"):
+        if refs.count((ROOT / policy, "/terms/")) != 1:
+            errors.append((policy, "expected one link to the shared licence agreements"))
     for agreement in ("https://taype.ruminantaudioworks.com/terms/", "/harmonculus/eula/",
                       "https://mpc.ruminantaudioworks.com/laforge/EULA.md"):
         if refs.count((terms, agreement)) != 1:

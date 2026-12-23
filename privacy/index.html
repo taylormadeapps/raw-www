@@ -265,7 +265,7 @@ footer {
 <main class="policy-content">
 
 <h1>Privacy Policy</h1>
-<p class="last-updated">Last updated: 16 December 2026</p>
+<p class="last-updated">Last updated: 23 December 2026</p>
 
 <p>
     This policy explains what personal data Ruminant Audio Works Ltd
@@ -302,9 +302,9 @@ footer {
     </thead>
     <tbody>
         <tr>
-            <td>Email address</td>
-            <td>You sign up for our mailing list</td>
-            <td>To send you updates about TayPE</td>
+            <td>Email address, optional name and subscription preferences</td>
+            <td>You sign up for our newsletter</td>
+            <td>To send news and offers about Ruminant Audio Works products, or TayPE updates if you joined the earlier TayPE list</td>
             <td>Your consent</td>
         </tr>
         <tr>
@@ -327,19 +327,25 @@ footer {
         </tr>
         <tr>
             <td>Name and email address</td>
-            <td>You purchase a TayPE licence via Lemon Squeezy</td>
+            <td>You bought TayPE through Lemon Squeezy</td>
             <td>To deliver your licence key and provide support</td>
             <td>Contract performance</td>
         </tr>
         <tr>
-            <td>Affiliate code, click identifier, device-derived browser identifier, page URL, referring page and IP address</td>
-            <td>You follow a TayPE affiliate link and choose to allow referral tracking on the TayPE site</td>
-            <td>To attribute a later TayPE purchase to the person who referred you and prevent referral fraud</td>
+            <td>Name, email address, customer and order IDs, licence tier, serial number and signed key</td>
+            <td>You purchase a TayPE 1.x licence via Moonbase</td>
+            <td>To deliver your licence and recover the same key if you lose it</td>
+            <td>Contract performance</td>
+        </tr>
+        <tr>
+            <td>Lemon Squeezy affiliate code, click identifier, device-derived browser identifier, page URL, referring page and IP address</td>
+            <td>You previously allowed tracking on a Lemon Squeezy referral link for TayPE</td>
+            <td>To account for past referrals and prevent referral fraud</td>
             <td>Your consent</td>
         </tr>
         <tr>
-            <td>Harmonculus affiliate code, stored in a cookie and recorded by Moonbase with your order</td>
-            <td>You follow a Harmonculus affiliate link, choose to allow referral tracking, and later buy Harmonculus</td>
+            <td>TayPE or Harmonculus referral code, stored in a cookie and recorded by Moonbase with your order</td>
+            <td>You allow tracking on a referral link. We pass the code to Moonbase when you continue to checkout for that product.</td>
             <td>To pay commission to the person who referred you</td>
             <td>Your consent</td>
         </tr>
@@ -466,7 +472,35 @@ footer {
     Moonbase also retains past product reviews and ratings on our behalf.
 </p>
 <p>
-    If you allowed Harmonculus referral tracking, Moonbase also records the
+    When you buy TayPE 1.x through Moonbase, our licence service on Cloudflare
+    uses your name, email address, customer and order IDs and licence tier
+    to issue your key. We keep those details with the serial number and signed
+    key so we can recover the same licence if you lose it. Moonbase delivers
+    the key in your receipt and keeps it in your account. We use Resend
+    to email a backup licence file to the address on the licence. It contains
+    your name, email address and signed licence details. TayPE 1.x checks
+    your licence on your Mac without contacting Moonbase.
+</p>
+<h3 id="moonbase-emails">Receipt tracking and newsletter choices</h3>
+<p>
+    Your TayPE receipt from Moonbase includes a tiny, invisible image called
+    a tracking pixel. When your email app loads the image, Moonbase can
+    record the message as opened and log the time. Some email apps load
+    images automatically, so an open doesn’t always mean you read the email.
+</p>
+<p>
+    Moonbase can also record which links you click in emails it sends on
+    our behalf. These records show which messages people open and which
+    links they follow.
+</p>
+<p>
+    You can get your licence without subscribing to our <a href="#mailing-list">newsletter</a>.
+    If you received an invitation in an earlier receipt, it didn’t sign you
+    up. The receipt pixel can load even if you decline marketing emails.
+</p>
+<h3>Referral tracking</h3>
+<p>
+    If you allowed referral tracking for the product you buy, Moonbase also records the
     referral code with your order so we can pay the person who referred you.
     They see the sale, its country and their commission, but not your name
     or email address.
@@ -513,7 +547,7 @@ footer {
     <tbody>
         <tr>
             <td>Google Workspace</td>
-            <td>Support and feedback submissions, beta applications, optional contact details and mailing list subscriptions</td>
+            <td>Support and feedback submissions, beta applications, optional contact details and earlier TayPE mailing list subscriptions</td>
             <td>Forms, response spreadsheets, email delivery and subscriber management</td>
         </tr>
         <tr>
@@ -523,17 +557,17 @@ footer {
         </tr>
         <tr>
             <td>Lemon Squeezy (TayPE)</td>
-            <td>Name, email, payment details and, when you allow affiliate tracking, referral and browser identifiers</td>
-            <td>Payment processing, order management and affiliate attribution</td>
+            <td>Name, email, payment details and any referral and browser identifiers from earlier orders or referrals</td>
+            <td>Payment records, support and refunds for earlier orders, and past referral records</td>
         </tr>
         <tr>
             <td>Moonbase</td>
-            <td>Order and payment information as seller. RAW account, licence, device, download and past review information on our behalf</td>
-            <td>Checkout, fulfilment, accounts, trials, licence activation and support</td>
+            <td>Order and payment information as seller. RAW account, licence, device, download and past review information, newsletter subscriptions and preferences, email delivery status, opens and link clicks on our behalf</td>
+            <td>Checkout, fulfilment, accounts, trials, licence activation, support, sending newsletters and measuring email activity</td>
         </tr>
         <tr>
             <td>Resend</td>
-            <td>Recipient email address and the contents of licence and requested-download emails</td>
+            <td>Recipient email address, licence email contents and attachments, and requested-download emails</td>
             <td>Transactional email delivery (licence keys and requested download links)</td>
         </tr>
         <tr>
@@ -548,7 +582,7 @@ footer {
         </tr>
         <tr>
             <td>Slack</td>
-            <td>TayPE diagnostic details, your report description and any included contact email. Copies of TayPE licence delivery emails, including recipient details and the licence key</td>
+            <td>TayPE diagnostic details, your report description and any included contact email. Copies of TayPE licence emails for Lemon Squeezy orders, including recipient details and the licence key</td>
             <td>Investigating reports, following up on issues and supporting licence delivery</td>
         </tr>
         <tr>
@@ -621,8 +655,8 @@ footer {
             <td>14 months. New activity in Google Analytics restarts the 14-month period for that identifier.</td>
         </tr>
         <tr>
-            <td>TayPE affiliate click and referral records</td>
-            <td>Held in Lemon Squeezy while needed to administer attribution, payouts, fraud review and related accounting; contact us to request erasure where no legal obligation requires retention</td>
+            <td>Affiliate click and referral records</td>
+            <td>Held in Lemon Squeezy or Moonbase while needed to administer attribution, payouts, fraud review and related accounting. Contact us to request erasure where no legal obligation requires retention</td>
         </tr>
     </tbody>
 </table>
@@ -660,16 +694,24 @@ footer {
     <a href="https://ico.org.uk/make-a-complaint/">complain to the Information Commissioner’s Office</a>.
 </p>
 
-<h2>Mailing list</h2>
+<h2 id="mailing-list">Mailing list</h2>
 <p>
-    When you sign up for our mailing list, we use double opt-in: after
-    submitting your email, you will receive a confirmation email. Your
-    address is only added to the list after you click the confirmation
-    link. We record the timestamp and source of your consent.
+    Moonbase manages new subscriptions to the Ruminant Audio Works newsletter
+    on our behalf. It covers releases, news and offers across all our products.
+    The signup form asks for your email address and, optionally, your name.
+    If you receive a confirmation email, follow the link to finish signing up.
+    You can also opt in to marketing at checkout. Your choice is optional
+    and separate from buying or receiving a licence.
 </p>
 <p>
-    Every email we send includes an unsubscribe link. Clicking it
-    removes you from the list immediately.
+    If you subscribed through our earlier Google form, your subscription
+    stays on the TayPE mailing list in Google Workspace. We haven’t transferred
+    those subscribers to Moonbase.
+</p>
+<p>
+    Use the unsubscribe link in a newsletter to leave that list. If you joined
+    both lists, each has its own unsubscribe link. You’ll still receive
+    receipts and licence emails for your purchases.
 </p>
 
 <h2>Children</h2>
@@ -707,8 +749,7 @@ footer {
         <a href="https://taype.ruminantaudioworks.com/product/">Home</a>
         <a href="https://ruminant-audio-works.gitbook.io/taype/en-gb/" target="_blank">Docs</a>
         <a href="https://www.reddit.com/r/taype/" target="_blank">Community</a>
-        <a href="https://ruminantaudioworks.lemonsqueezy.com/affiliates" target="_blank" rel="noopener noreferrer">Affiliates</a>
-        <a href="https://taype.ruminantaudioworks.com/terms/">T&amp;Cs</a>
+        <a href="/terms/">Licence agreements</a>
         <a href="/privacy/">Privacy</a>
         <a href="/site-data/">Cookie Policy</a>
     </div>

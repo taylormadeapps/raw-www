@@ -5,7 +5,8 @@
     gap: 0.5rem 1rem;
 }
 
-.checkout-actions [hidden] { display: none; }
+.checkout-actions [hidden],
+.checkout-currencies[hidden] { display: none; }
 
 .checkout-currencies {
     display: inline-flex;
