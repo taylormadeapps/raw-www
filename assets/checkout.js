@@ -27,11 +27,85 @@
     const choices = Array.from(group.querySelectorAll('input'));
     let chosen = false;
     let products = [];
+    let promotion;
+    let banner;
+    let requestedBanner;
+    let widget;
     let loading = true;
+
+    function regionalPromotion(store) {
+        // The embedded storefront enables all placements together. Never opt
+        // the page into a popup or an unrelated campaign alongside this one.
+        if (store.taxMode !== 'Inclusive' || !Array.isArray(store.promotions)) return;
+        const visible = store.promotions.filter(p => Array.isArray(p?.display) && p.display.length);
+        const [sale] = visible;
+        if (visible.length !== 1 || sale.display.length !== 1 || sale.display[0] !== 'Banner' || !sale.id) return;
+        const discount = sale.discount;
+        if (discount?.type !== 'PercentageOffDiscount' || discount.promotionId !== sale.id) return;
+        // Check the published heading against the rate before letting Moonbase display it.
+        const tier = [0.2, 0.4, 0.6].indexOf(discount.percentage) + 1;
+        if (tier && sale.name === 'Regional pricing: ' + discount.percentage * 100 + '% off')
+            return { id: sale.id, tier };
+    }
+
+    function matchesPrice({ productId }, currency) {
+        const variation = variationFor(productId);
+        const amount = variation?.price?.[currency];
+        const standard = variation?.originalPrice?.[currency];
+        const discount = variation?.discount;
+        if (!variation?.hasDiscount || !discount || !Number.isFinite(amount) || amount <= 0 ||
+            !Number.isFinite(standard) || standard <= amount) return false;
+        if (discount.promotionId) return discount.promotionId === promotion.id;
+        // During launch, the corresponding regional flat offer wins instead.
+        const name = productId === 'harmonculus' ? 'Early Access' : productId === 'laforge' ? 'Launch price' : null;
+        return name && discount.type === 'FlatAmountOffDiscount' &&
+            discount.name === name + ' · Regional tier ' + promotion.tier;
+    }
+
+    async function renderBanner(currency) {
+        const id = promotion && offers.every(offer => matchesPrice(offer, currency)) ? promotion.id : undefined;
+        if (requestedBanner === id) return;
+        requestedBanner = id;
+        if (banner) banner.hidden = true;
+        try {
+            if (widget) widget.configure({ promotions: { enabled: false } });
+            if (!id) return;
+            if (!banner) {
+                banner = document.createElement('div');
+                banner.hidden = true;
+                banner.dataset.moonbasePromotion = '';
+                // Moonbase supplies the same English campaign on every locale.
+                banner.lang = 'en';
+                banner.dir = 'auto';
+                // Keep the banner above the whole row, outside both flex layouts.
+                const row = group.closest('.guide-actions') || group.closest('.checkout-actions') || group;
+                row.before(banner);
+            }
+            const { storefront } = await import('./storefront.js');
+            const sdk = await storefront;
+            if (requestedBanner !== id) return;
+            if (!widget) {
+                widget = sdk;
+                widget.on?.('promotion-shown', ({ promotion: shown, surface }) => {
+                    // The widget can have an older country cached than the price feed.
+                    if (surface !== 'banner' || shown?.id !== requestedBanner) {
+                        banner.hidden = true;
+                        widget.configure({ promotions: { enabled: false } });
+                    }
+                });
+            }
+            banner.hidden = false;
+            widget.configure({ promotions: { enabled: true } });
+        } catch (error) {
+            banner.hidden = true;
+            console.warn('Moonbase regional banner unavailable', error);
+        }
+    }
 
     function render() {
         const currency = choices.find(input => input.checked).value;
         for (const offer of offers) renderOffer(offer, currency);
+        renderBanner(currency);
         if (schema) {
             try {
                 const data = JSON.parse(schema.textContent);
@@ -95,6 +169,7 @@
     async function loadPrices() {
         const request = ++requestId;
         products = [];
+        promotion = undefined;
         loading = true;
         render();
         const controller = new AbortController();
@@ -108,6 +183,7 @@
             if (request !== requestId) return;
             if (!Array.isArray(store.products)) throw new Error('Missing storefront products');
             products = store.products;
+            promotion = regionalPromotion(store);
             const suggested = choices.find(input => input.value === store.suggestedCurrency);
             if (suggested && !chosen && !group.matches(':focus-within')) suggested.checked = true;
         } catch (error) {

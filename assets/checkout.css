@@ -1,12 +1,22 @@
+.checkout-actions [hidden],
+.checkout-currencies[hidden],
+[data-moonbase-promotion][hidden] { display: none; }
+
+[data-moonbase-promotion]:not(:empty) {
+    min-width: 0;
+    margin-block-end: 1rem;
+}
+
+#pricing [data-moonbase-promotion]:not(:empty) {
+    margin-block-start: 1.5rem;
+}
+
 .checkout-actions {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1rem;
 }
-
-.checkout-actions [hidden],
-.checkout-currencies[hidden] { display: none; }
 
 .checkout-currencies {
     display: inline-flex;
