@@ -105,6 +105,9 @@ nav .nav-links a:hover { color: var(--brass); }
     margin-bottom: 0.5rem;
 }
 
+/* Keep the review notice below the fixed navigation on direct links. */
+.policy-content #trustpilot { scroll-margin-top: 5rem; }
+
 .policy-content .last-updated {
     color: var(--text-dim);
     font-size: 0.85rem;
@@ -498,6 +501,20 @@ footer {
     If you received an invitation in an earlier receipt, it didn’t sign you
     up. The receipt pixel can load even if you decline marketing emails.
 </p>
+<h3 id="trustpilot">Trustpilot review invitations</h3>
+<p>
+    After a paid Moonbase purchase, our service on Cloudflare receives the order
+    details from Moonbase. We use Resend to pass your name, email address and
+    order ID to Trustpilot so it can invite you to review Ruminant Audio Works.
+    We keep a record against a coded order ID to prevent duplicate invitations.
+</p>
+<p>
+    Trustpilot sends one invitation about a week after receiving your details.
+    Leaving a review is optional. We don’t send reminders or add you to a mailing
+    list through this process. You can contact us at
+    <a href="mailto:privacy@ruminantaudioworks.com">privacy@ruminantaudioworks.com</a>
+    about these invitations.
+</p>
 <h3>Referral tracking</h3>
 <p>
     If you allowed referral tracking for the product you buy, Moonbase also records the
@@ -564,6 +581,11 @@ footer {
             <td>Moonbase</td>
             <td>Order and payment information as seller. RAW account, licence, device, download and past review information, newsletter subscriptions and preferences, email delivery status, opens and link clicks on our behalf</td>
             <td>Checkout, fulfilment, accounts, trials, licence activation, support, sending newsletters and measuring email activity</td>
+        </tr>
+        <tr>
+            <td>Cloudflare, Resend and Trustpilot</td>
+            <td>Cloudflare receives the Moonbase order. Resend and Trustpilot receive your name, email address and order ID.</td>
+            <td>Send a single <a href="#trustpilot">review invitation</a> and prevent duplicates</td>
         </tr>
         <tr>
             <td>Resend</td>
