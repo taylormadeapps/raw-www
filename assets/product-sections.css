@@ -15,6 +15,14 @@
     line-height: 2;
     text-transform: uppercase;
 }
+.raw-product-footer .footer-trustpilot {
+    display: inline-block;
+    margin-block-start: .75rem;
+    padding-block: .5rem;
+    color: var(--brass);
+    text-decoration: underline;
+    text-underline-offset: .16em;
+}
 .raw-product-footer .footer-copy { max-width: 740px; margin: 1rem auto 0; color: var(--text-dim); font-size: 0.78rem; }
 .raw-product-footer .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin-top: 0.8rem; font-size: 0.8rem; }
 .raw-product-footer .footer-links a { display: inline-flex; align-items: center; min-height: 32px; color: var(--text-dim); text-decoration: underline; text-underline-offset: 3px; }
