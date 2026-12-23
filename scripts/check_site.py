@@ -83,6 +83,7 @@ def main():
         subprocess.run([sys.executable, "-B", ROOT / f"scripts/render_{renderer}.py", "--check"], check=True)
     errors = []
     check_search_files(errors)
+    terms = ROOT / "terms/index.html"
     for source in ROOT.rglob("*"):
         if source.suffix not in (".css", ".html") or "templates" in source.parts or ".template." in source.name:
             continue
@@ -101,6 +102,10 @@ def main():
             if source == DISCORD_PAGE and page.refresh != [f"0; url={DISCORD}"]:
                 errors.append((source.relative_to(ROOT), "Discord redirect must use the apex URL"))
         refs.extend((source, url) for url in CSS_URL.findall(body))
+    for agreement in ("https://taype.ruminantaudioworks.com/terms/", "/harmonculus/eula/",
+                      "https://mpc.ruminantaudioworks.com/laforge/EULA.md"):
+        if refs.count((terms, agreement)) != 1:
+            errors.append(("terms/index.html", f"expected one licence link to {agreement}"))
     for page in ("index.html", "harmonculus/index.html", "vintage-vocoder/index.html", "discord/index.html"):
         if (ROOT / page, DISCORD) not in refs:
             errors.append((page, f"missing Discord link to {DISCORD}"))
