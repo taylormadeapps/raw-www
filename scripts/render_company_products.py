@@ -16,8 +16,7 @@ NAV_KEYS = {"nav.account", "nav.label"}
 NAV = re.compile(r"(<!-- company:(nav\.\w+) -->).*?(<!-- /company -->)", re.DOTALL)
 
 
-def render(source: str) -> str:
-    catalogue = json.loads((ROOT / "locales/company.en-GB.json").read_text(encoding="utf-8"))
+def render(source: str, catalogue: dict) -> str:
     template = (ROOT / "templates/company-products.html").read_text(encoding="utf-8")
     keys = set(TOKEN.findall(template)) | NAV_KEYS
     missing = keys - catalogue.keys()
@@ -45,16 +44,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Refuse stale generated HTML without writing")
     args = parser.parse_args()
-    page = ROOT / "index.html"
-    source = page.read_text(encoding="utf-8")
-    rendered = render(source)
-    if args.check:
+    catalogue = json.loads((ROOT / "locales/company.en-GB.json").read_text(encoding="utf-8"))
+    for section in ("", "privacy", "site-data", "terms"):
+        page = ROOT / section / "index.html"
+        source = page.read_text(encoding="utf-8")
+        rendered = render(source, catalogue) if not section else source
+        rendered, count = re.subn(
+            r'(<a class="footer-label"[^>]*>)[^<]*(</a>)',
+            lambda match: match[1] + html.escape(catalogue["nav.label"]) + match[2],
+            rendered,
+        )
+        if count != 1:
+            raise ValueError(f"Expected one footer label link in {page}")
         if source != rendered:
-            raise SystemExit("Company products or navigation labels are stale. Run scripts/render_company_products.py")
-        print("Company products and navigation labels match their template and catalogue")
-    else:
-        page.write_text(rendered, encoding="utf-8")
-        print(f"Rendered company products and navigation labels in {page}")
+            if args.check:
+                raise SystemExit(f"{page} is stale. Run scripts/render_company_products.py")
+            page.write_text(rendered, encoding="utf-8")
+    print("Company products and navigation labels match their template and catalogue")
 
 
 if __name__ == "__main__":

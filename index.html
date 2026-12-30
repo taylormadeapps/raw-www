@@ -672,9 +672,15 @@ footer {
     overflow-wrap: break-word;
 }
 
-.footer-trustpilot {
-    display: inline-block;
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .25rem 1.5rem;
     margin-block-start: .75rem;
+}
+
+.footer-links a {
     padding-block: .5rem;
     text-decoration: underline;
     text-underline-offset: .16em;
@@ -1070,7 +1076,10 @@ footer {
         </picture>
     </a>
     <p class="footer-wordmark"><a href="/">Ruminant Audio Works</a> &middot; South Downs, UK</p>
-    <a class="footer-trustpilot" href="https://www.trustpilot.com/review/ruminantaudioworks.com" target="_blank" rel="noopener noreferrer">Find us on Trustpilot</a>
+    <div class="footer-links">
+        <a class="footer-label" href="https://label.ruminantaudioworks.com/" target="_blank" rel="noopener noreferrer">The Label</a>
+        <a class="footer-trustpilot" href="https://www.trustpilot.com/review/ruminantaudioworks.com" target="_blank" rel="noopener noreferrer">Find us on Trustpilot</a>
+    </div>
     <p id="company-details" class="footer-copy">Ruminant Audio Works Ltd. Company No. 16978494. Registered in England and Wales.</p>
     <p class="footer-copy">Registered Office: 15 Bishops Close, Seaford, BN25 2NW, United Kingdom</p>
 </footer>

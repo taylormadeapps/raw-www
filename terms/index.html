@@ -44,7 +44,7 @@ li a:hover strong { text-decoration: underline; }
 li small { grid-column: 1; font-size: 0.95rem; color: var(--muted); }
 li span { grid-area: 1 / 2 / 3 / 3; font-size: 1.45rem; }
 footer { font-size: 0.92rem; }
-footer nav { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; }
+footer .footer-links, footer nav { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; }
 </style>
 </head>
 <body>
@@ -67,11 +67,14 @@ footer nav { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; }
     </ul>
 </main>
 <footer>
-    <nav aria-label="Help and privacy">
-        <a href="mailto:support@ruminantaudioworks.com">Contact support</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/site-data/">Cookie policy</a>
-    </nav>
+    <div class="footer-links">
+        <a class="footer-label" href="https://label.ruminantaudioworks.com/" target="_blank" rel="noopener noreferrer">The Label</a>
+        <nav aria-label="Help and privacy">
+            <a href="mailto:support@ruminantaudioworks.com">Contact support</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/site-data/">Cookie policy</a>
+        </nav>
+    </div>
     <p>© 2026 Ruminant Audio Works Ltd</p>
 </footer>
 </body>

@@ -1,5 +1,6 @@
 {
   "common.company": "Ruminant Audio Works",
+  "common.label": "The Label",
   "common.privacy": "Privacy",
   "eula.activation.description": "Harmonculus uses Moonbase to activate and manage licences. You can activate a licence online through your Ruminant Audio Works account or use the offline activation process. The free Moonbase trial lasts 14 days. MIDI playback and original-sample preview require a valid licence or an active trial.",
   "eula.activation.title": "Activation",
@@ -10,7 +11,7 @@
   "eula.earlyAccess.title": "Early Access software",
   "eula.footer.cookies": "Cookie Policy",
   "eula.footer.copyright": "© 2026 Ruminant Audio Works Ltd. Company No. 16978494. Registered in England and Wales.",
-  "eula.footer.label": "Legal links",
+  "eula.footer.label": "Footer links",
   "eula.liability.description": "Where permitted by law, Ruminant Audio Works Ltd excludes liability for loss, damage, cost or claims arising from your use of Harmonculus or your inability to use it. Your statutory rights, remedies and any liability that the law protects remain in effect.",
   "eula.liability.title": "Liability",
   "eula.meta.description": "Harmonculus End User Licence Agreement.",

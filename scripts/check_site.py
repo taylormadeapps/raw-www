@@ -17,6 +17,7 @@ SEARCH_PATHS = (
 # The apex owns the Cloudflare invite rule. GitHub Pages serves the old www URL.
 DISCORD = "https://ruminantaudioworks.com/discord"
 DISCORD_PAGE = ROOT / "discord/index.html"
+LABEL = "https://label.ruminantaudioworks.com/"
 BLUESKY = "https://bsky.app/profile/ruminantaudioworks.bsky.social"
 CSS_URL = re.compile(r"""url\(\s*['"]?([^'")]+)""")
 refs = []
@@ -30,8 +31,20 @@ class Resources(HTMLParser):
         self.refresh = []
         self.canonicals = []
         self.noindex = False
+        self.in_footer = False
+        self.label_links = []
+
+    def handle_endtag(self, tag):
+        if tag == "footer":
+            self.in_footer = False
 
     def handle_starttag(self, tag, attrs):
+        if tag == "footer":
+            self.in_footer = True
+        if tag == "a" and self.in_footer:
+            link = dict(attrs)
+            if link.get("href") == LABEL:
+                self.label_links.append(link)
         if tag == "link":
             link = dict(attrs)
             if "canonical" in (link.get("rel") or "").lower().split():
@@ -93,6 +106,12 @@ def main():
             page = Resources(source)
             page.feed(body)
             if source.name == "index.html":
+                if source != DISCORD_PAGE and (
+                    len(page.label_links) != 1
+                    or page.label_links[0].get("target") != "_blank"
+                    or "noopener" not in (page.label_links[0].get("rel") or "").split()
+                ):
+                    errors.append((source.relative_to(ROOT), f"expected one safe footer link to {LABEL}"))
                 path = source.relative_to(ROOT).as_posix().removesuffix("index.html")
                 if path in SEARCH_PATHS:
                     if page.noindex or page.canonicals != [SITE + path]:

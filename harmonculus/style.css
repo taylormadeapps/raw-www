@@ -383,6 +383,13 @@ html.screenshot-viewer-open { overflow: hidden; }
 
 .release-option .primary-link { margin-top: 0; }
 
+.document-footer {
+    border-top: 1px solid var(--line);
+    padding: 1.5rem var(--gutter);
+    text-align: center;
+}
+
+.document-footer a,
 .release-history-link, .release-history-entry > p a {
     color: var(--gold);
     text-underline-offset: 0.22em;
