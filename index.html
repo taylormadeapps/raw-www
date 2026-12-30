@@ -165,9 +165,14 @@ a:focus-visible {
     padding-inline: 0.35rem;
 }
 
-.nav-links .nav-cta {
+.nav-links .nav-cta,
+.nav-links .nav-label {
     padding: 0.55rem 0.9rem;
     border-radius: 4px;
+    white-space: nowrap;
+}
+
+.nav-links .nav-cta {
     background: var(--brass);
     color: var(--bg);
 }
@@ -176,6 +181,24 @@ a:focus-visible {
 .nav-links .nav-cta:focus {
     background: var(--brass-hover);
     color: var(--bg);
+}
+
+.nav-links .nav-label {
+    background: #387638;
+    color: #fff;
+    box-shadow: inset 0 0 0 1px #6ec96e;
+}
+
+.nav-links .nav-label:hover {
+    background: #3e7f3e;
+}
+
+.nav-links .nav-label:active {
+    background: #336b33;
+}
+
+.nav-links .nav-label:focus-visible {
+    outline-color: #fff;
 }
 
 .hero {
@@ -676,23 +699,14 @@ footer {
     color: var(--brass);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1100px) {
     .site-nav {
         padding: 0.65rem 1rem;
-    }
-
-    /* Visually hidden, so the link keeps its name while the logo stays decorative. */
-    .brand-link span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
+        gap: 0.65rem;
     }
 
     .nav-links {
-        flex: 0 0 auto;
+        min-width: 0;
         gap: 0.65rem;
         flex-wrap: wrap;
         justify-content: flex-end;
@@ -702,7 +716,41 @@ footer {
     .nav-links a {
         font-size: 0.8rem;
     }
+}
 
+@media (max-width: 930px) {
+    /* Keep the home link's accessible name when only the logo fits. */
+    .brand-link span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 561px) and (max-width: 700px) {
+    .site-nav {
+        padding-inline: 0.5rem;
+    }
+
+    .nav-links {
+        gap: 0.45rem;
+    }
+
+    .nav-links a {
+        font-size: 0.75rem;
+        letter-spacing: 0.035em;
+    }
+
+    .nav-links .nav-cta,
+    .nav-links .nav-label {
+        padding-inline: 0.4rem;
+    }
+}
+
+@media (max-width: 860px) {
     .hero {
         min-height: 680px;
     }
@@ -763,8 +811,12 @@ footer {
 }
 
 @media (max-width: 560px) {
-    .nav-links a:not(.nav-account) {
+    .nav-links a:not(.nav-account, .nav-label) {
         display: none;
+    }
+
+    .nav-links .nav-label {
+        padding-inline: 0.65rem;
     }
 
     h1 {
@@ -846,6 +898,7 @@ footer {
         <a href="#founder">Founder</a>
         <a href="https://taype.ruminantaudioworks.com/">TayPE</a>
         <a class="nav-cta" href="https://taype.ruminantaudioworks.com/product/#download">Get TayPE</a>
+        <a class="nav-label" href="https://ruminantaudioworks.bandcamp.com/" target="_blank" rel="noopener"><!-- company:nav.label -->The Label<!-- /company --></a>
         <a class="nav-account" href="https://account.ruminantaudioworks.com/"><!-- company:nav.account -->My account<!-- /company --></a>
     </div>
 </nav>
